@@ -24,7 +24,7 @@ We have $c>b$. At $c=b+2$ the equation holds precisely when $c=W$. We call this 
 \begin{equation}\label{exception}
  27!!=23!!(5!!)^2 3!!\,.
 \end{equation}
-Thus every further solution outside the recurrence case would satisfy $11!!\mid W$. The hypothesis $11\nmid W$ is equivalent to $u_1\le9$. There is no bound on $c$, $b$ or $s$. The proof uses divisibility and multiplicative orders and does not enumerate endpoints, factorizations or lists of residue classes.
+Thus every further solution outside the recurrence case would satisfy $11!!\mid W$. The hypothesis $11\nmid W$ is equivalent to $u_1\le9$. There is no bound on $c$, $b$ or $s$. Theorem 4 extends this result to $13\nmid W$ by a Pell descent and congruences on consecutive terms. Neither argument searches through endpoints, factor lists or tables of residues.
 
 \head{1. Multiplicities and short gaps}
 Xiao removes a common exponent by counting occurrences of a large prime in factorials \cite{X}. We use a comparison of valuations to handle even those factors containing several odd multiples of the prime.
@@ -148,7 +148,97 @@ The orders of $3$ are $5$ and $4$, respectively. Thus $k\equiv17\pmod{20}$, so $
 \end{equation}
 a contradiction. The exception has both terms prime powers and needs three residual factors, ruling out a single $a!!$. $\square$
 
-\textbf{Formal scope.} The Lean result \texttt{Odd.remaining} in \texttt{OddPair.lean} reduces the classification to blocks with $11!!\mid W$ satisfying the prime-power restrictions above. This leaves pairs with two or more distinct primes in each term and longer blocks. These cases remain open in this argument.
+\textbf{Theorem 4.} If $13\nmid W$, the only solution of \eqref{eq} with $d\ge2$ is \eqref{exception}. Thus any further solution must satisfy $13!!\mid W$. In the case $d=2$ it must also satisfy $W\ne1155t^2$ for every integer $t$.
+
+We prove the assertion about squares first, independently of the hypothesis $13\nmid W$. We then use it for pairs in Section 7 and treat all longer blocks in Section 8.
+
+\newpage
+\head{6. A Pell equation for the two-term block}
+\textbf{Lemma 2.} If $d=2$ and $11!!\mid W$, then $W$ cannot have the form $1155t^2$. This holds with no restriction on the prime divisors of $t$.
+
+\textit{Proof.} Suppose $W=1155t^2$ with $t>0$. Since $W=c(c-2)$, setting $X=c-1$ and $Y=t$ gives
+\begin{equation}\label{pell}
+ X^2-1155Y^2=1\,.
+\end{equation}
+We claim that every solution with $X>0$ and $Y\ge0$ satisfies
+\begin{equation}\label{pellobs}
+ 2\mid X\ \Longrightarrow\ 17\mid X\,,\qquad
+ 3\mid Y\ \Longrightarrow\ 23\mid Y\,.
+\end{equation}
+The identity $34^2-1155=1$ gives an elementary descent. If $Y>0$, define
+\begin{equation}
+ a=34X-1155Y\,,\qquad b'=34Y-X\,.
+\end{equation}
+Equation \eqref{pell} gives $33Y<X\le34Y$ and $1155Y<34X$. Hence $a>0$ and $0\le b'<Y$. The new pair satisfies the same equation. Inverting this transformation shows that all positive solutions arise from $(1,0)$ by iterating
+\begin{equation}\label{pellstep}
+ (X,Y)\longmapsto(34X+1155Y,X+34Y)\,.
+\end{equation}
+
+Modulo $2$ and modulo $17$, this transformation interchanges the coordinates up to sign. Thus the even coordinate is always a multiple of $17$. For the second implication, consider the following three statements simultaneously,
+\begin{align}
+ 3\mid Y &\Longrightarrow 23\mid Y\,,\\
+ 3\mid X+Y &\Longrightarrow 23\mid X+34Y\,,\\
+ 3\mid X+2Y &\Longrightarrow 23\mid X+12Y\,.
+\end{align}
+All hold at $(1,0)$. Under \eqref{pellstep} the three forms on the left become the next forms cyclically up to sign modulo $3$. The forms on the right become $X+34Y$, $-(X+12Y)$ and $-Y$ modulo $23$, respectively. This proves \eqref{pellobs} by induction.
+
+Now $X$ is even and $9\mid W$. Since $3$ divides $1155$ exactly once, $3\mid Y$. By \eqref{pellobs}, $17\mid X$ and $23\mid Y$. Thus $23\mid W$, so $17\mid W$ by Theorem 2, contradicting $X^2=W+1$.~$\square$
+
+\textbf{Lean implementation.} The proof of \texttt{Pell.obstruction} uses strong induction on $Y$. The theorem \texttt{noSquare1155} applies it to the double factorial product. Both are in \texttt{OddPell.lean}.
+
+\newpage
+\head{7. Splitting four primes between two terms}
+Assume $11!!\mid W$ and $13\nmid W$. Then $u_1=11$ and
+\begin{equation}\label{four}
+ W=3^x5^y7^z11^t\,,\qquad x\ge z+2t\,,\qquad y\ge z\ge t\ge1\,.
+\end{equation}
+Indeed each index at least $7$ contributes a factor $3\cdot5\cdot7$, and every occurrence of $11!!$ supplies two further factors of $3$.
+
+Suppose $d=2$. The two terms are coprime. By Theorem 3 each must contain at least two distinct primes, so each contains precisely two. Denote the multiple of $3$ by $A$ and the other term by $B$. We distinguish the prime accompanying $3$ by size and quadratic characters.
+
+\textbf{The factor $5$.} If $A=3^x5^y$, then $B=7^z11^t$. Equation \eqref{four} gives
+\begin{equation}
+ A\ge15^{z-t}135^t>7^{z-t}77^t+2=B+2\,,
+\end{equation}
+a contradiction.
+
+\textbf{The factor $7$.} If $A=3^x7^z$, then $B=5^y11^t$. Since $A\equiv\pm2$ modulo $5$, we have $(-1)^{x+z}\equiv A^2\equiv-1$ modulo $5$. Thus $A\equiv-1$ modulo $4$, so $B\equiv1$ and $t$ is even. It follows that
+\begin{equation}
+ B\equiv(-1)^y\pmod3\,,\qquad B^3\equiv(-1)^y\pmod7\,.
+\end{equation}
+Writing $B=A+2\varepsilon$ with $\varepsilon=\pm1$, the same residues are $-\varepsilon$ and $\varepsilon$, respectively. This is impossible.
+
+\textbf{The factor $11$.} We are left with $A=3^x11^t$ and $B=5^y7^z$. Modulo $5$ we obtain $(-1)^x\equiv A^2\equiv-1$, so $x$ is odd. Modulo $7$ we have $A^3\equiv-1$, forcing $A\equiv-2$ and hence $B=A+2$. Therefore
+\begin{equation}
+ (-1)^y\equiv B\equiv-1\pmod3\,,\qquad
+ (-1)^z\equiv B^5\equiv-1\pmod{11}\,.
+\end{equation}
+Both $y$ and $z$ are odd. Now $B\equiv-1$ and $A\equiv1$ modulo $4$, so $t$ is odd as well. All four exponents in \eqref{four} are odd. This puts $W$ in the square class $3\cdot5\cdot7\cdot11=1155$, contrary to Lemma 2.
+
+This proves the pair case of Theorem 4. The formal argument appears in \texttt{OddCharacters.lean} and \texttt{OddFour.lean}.
+
+\newpage
+\head{8. Three consecutive terms and longer blocks}
+Continue to assume \eqref{four}, now with $d\ge3$. By Section 4 every triple of consecutive terms contains a multiple of $11$. Hence $d\le5$, since two disjoint triples in six consecutive terms would require two multiples of $11$ at distance at most $10$.
+
+Choose a triple containing a multiple of $5$, which exists since $5\mid W$. Let $A$ be its multiple of $11$. Label the other two terms $B$ and $C$ so that $B\equiv A+1$ and $C\equiv A+2$ modulo $3$. Thus
+\begin{equation}
+ B-A\in\{-2,4\}\,,\qquad C-A\in\{2,-4\}\,.
+\end{equation}
+It follows that $C^5\equiv-1$ modulo $11$. Both $3$ and $5$ have fifth power $1$ modulo $11$, so $7\mid C$. No other term of this triple contains $7$.
+
+\textbf{Locating the factor $5$.} If $3\mid A$, then $B$ is a power of $5$ and $C$ is a power of $7$. This gives $C\equiv1$ modulo $3$, contradicting $C\equiv A+2$. We now know $3\nmid A$. If $5\nmid A$, then $A$ is a power of $11$. In this case $A\equiv1$ modulo $5$, so the multiple of $5$ must be $A+4$. This forces $C=A+2$. But $A^3\equiv1$ modulo $7$, whereas $A\equiv-2$ modulo $7$ gives $A^3\equiv-1$. Thus $5\mid A$. It follows that $B=3^k$ and $C=7^\ell$ for positive integers $k,\ell$.
+
+\textbf{The multiplicity contradiction.} Since $C>7$, we have $49\mid W$ and hence $25\mid W$ by Theorem 2. As $d\le5$, the only term carrying $5$ is $A$. Thus $25\mid A$. If $B=A+4$, then $3^k\equiv4$ modulo $11$, giving $5\mid k+1$. If $B=A-2$, then $3^k\equiv9$ modulo $11$, giving $5\mid k+3$. Since $3^{20}\equiv1$ modulo $25$, these implications give, respectively,
+\begin{align}
+ 1\equiv(3^{k+1})^4 &\equiv12^4\equiv11\pmod{25}\,,\\
+ 1\equiv(3^{k+3})^4 &\equiv(-54)^4\equiv6\pmod{25}\,.
+\end{align}
+Both are impossible, proving Theorem 4. $\square$
+
+\textbf{Local consequence.} If three consecutive odd integers starting at $9$ or above include a multiple of $25$, their product must have a prime divisor greater than $11$. Indeed, if all three terms were supported on the first four odd primes, the argument locating $5$ would place the multiple of $25$ at $A$. The same congruences would then give a contradiction. This is \texttt{Four.noWindow25}.
+
+\textbf{Scope.} The implication still needed in Lean is stated in \texttt{remainingThirteen} in \texttt{OddThirteen.lean}. It concerns blocks with $13!!\mid W$, subject to the restrictions in Theorems 3 and 4. The four-prime argument does not handle an additional prime in either member of the pair or the selected triple.
 \begingroup\small\raggedright
 \begin{thebibliography}{B}
 \setlength{\itemsep}{0pt}

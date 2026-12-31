@@ -4,21 +4,23 @@
 
 ## Structural proof in Lean 4
 
-[English note (PDF)](paper/structure.pdf) · [LaTeX](paper/structure.tex) · [Remaining cases](OddPair.lean)
+[English note (PDF)](paper/structure.pdf) · [LaTeX](paper/structure.tex) · [Remaining cases](OddThirteen.lean)
 
 For odd indices write $c!!=b!!W$, with $b$ the largest index on the right and $W$ the product of the remaining nonunit factors. Set $d=(c-b)/2$. The following results use no search over endpoints, factor lists or residue tables. The proofs use induction, divisibility, and fixed congruences that certify multiplicative orders.
 
 * [`Odd.primePowerIff`](OddStructure.lean) proves $p^k\mid W\iff(p!!)^k\mid W$ for any odd prime $p$ whenever $W^e$ is a product of odd double factorials and $e>0$. The proof uses [a comparison of Legendre sums](OddRank.lean) and [exact valuations](OddValuation.lean). There is no restriction on the indices relative to $p$.
-* [`Odd.allAwayEleven`](OddStructure.lean) gives both directions of the classification when $11\nmid W$, equivalently when every residual index is at most 9. In particular all multiplicities and both endpoints may be arbitrarily large.
+* [`Odd.allAwayThirteen`](OddThirteen.lean) gives both directions of the classification when $13\nmid W$, equivalently when every residual index is at most 11. Both endpoints and all multiplicities are unrestricted. For $11\mid W$ the [two-term proof](OddFour.lean) combines quadratic characters with Pell descent. The [longer-block proof](OddWindow.lean) locates the factors of 5, 7 and 11 in three consecutive terms.
 * [`Odd.classifyPrimePowerPair`](OddPair.lean) proves that at $d=2$, if either $c$ or $c-2$ is a prime power, the sole representation is $25\cdot27=(5!!)^2 3!!$. Thus [`Odd.noSinglePair`](OddPair.lean) excludes the two-factor equation in this case. For general $d\ge2$, [`Odd.primePowerBase`](OddPair.lean) forces $p\le4d$ for any block term $p^k$.
+* [`Odd.noSquare1155`](OddPell.lean) excludes $W=1155t^2$ whenever $d=2$ and $11!!\mid W$, with arbitrary prime divisors of $t$.
+* [`Odd.Four.noWindow25`](OddThirteen.lean) shows that a triple of consecutive odd terms starting at 9 or above that contains a multiple of 25 cannot have all its primes in $\{3,5,7,11\}$. This local result applies even when the other terms contain larger primes.
 
-**The unrestricted classification remains open in this proof.** [`Odd.remaining`](OddPair.lean) gives the exact remaining implication. A further non-recurrence solution must have $11!!\mid W$. For a pair both terms must have at least two distinct prime divisors. For longer blocks every prime-power term must satisfy the bound above.
+**The unrestricted classification remains open in this proof.** [`Odd.remainingThirteen`](OddThirteen.lean) gives the exact remaining implication. A further non-recurrence solution must have $13!!\mid W$. For a pair both terms must have at least two distinct prime divisors and $W$ must lie outside the square class of 1155. For longer blocks every prime-power term must satisfy the bound above.
 
 To check only this argument, run the following commands from this directory.
 
 ```sh
-lake build OddPair
-lake env leanchecker --fresh -v OddPair
+lake build OddThirteen
+lake env leanchecker --fresh -v OddThirteen
 ```
 
 ## Odd products with repetitions
