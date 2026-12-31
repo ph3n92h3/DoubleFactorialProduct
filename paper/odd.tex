@@ -187,24 +187,18 @@ For $z>255$ the certificates use odd $z<q<256^2$ and check $\gcd(q,255!!)=1$. Su
 \head{8. An unrestricted endpoint when $m\le5$}
 \textbf{Proposition.} If all residual factors in \eqref{eq} are $3!!$ or $5!!$, the only non-recurrence solution is \eqref{answer}. This conclusion uses no height inequality.
 
-\textit{Proof.} Section 7 settles $c<65536$. For $c\ge65536$, both $c$ and $c-2$ divide $15^s$. They are coprime, so one is $3^x$ and the other $5^y$. As both are greater than $25$, we have $x\ge2$, $y\ge3$. Put
+\textit{Proof.} Any two adjacent block terms are coprime and at least $5$. Since their only possible prime divisors are $3$ and $5$, they are $3^x$ and $5^y$, with $x\ge2$ and $y\ge1$. If $5^y=3^x+2$, reduction modulo $9$ gives $y\equiv5\pmod6$. Then $3^x\equiv1$ modulo $7$, forcing even $x$, impossible modulo $4$.
+
+If $3^x=5^y+2$, the case $y=1$ fails modulo $3$ and $y=2$ gives $25,27$. Suppose $y\ge3$. The order of $3$ modulo $125$ is $100$, since its powers at exponents $100,50,20$ are $1,-1,26$ respectively. As $3^{43}\equiv2$ modulo $125$, we get $x\equiv43\pmod{100}$. Modulo $11$ and $101$ the period divides $100$, so
 \begin{equation}
- N=9\cdot125\cdot7\cdot11\cdot13\cdot101\,.
+ 5^y\equiv3\equiv5^2\pmod{11}\,,\qquad 5^y\equiv24\pmod{101}\,.
 \end{equation}
-Direct modular powering gives
-\begin{equation}
- 3^{302}\equiv3^2\pmod N\,,\qquad 5^{303}\equiv5^3\pmod N\,.
-\end{equation}
-Multiplication by further powers reduces the exponents to $x=2+i$ and $y=3+j$ modulo this period, with $0\le i,j<300$. Since $125\mid5^y$, only those $i$ with $3^{2+i}\equiv\pm2\pmod{125}$ need testing. For each such $i$, the kernel checks all $300$ choices of $j$ and finds
-\begin{equation}
- 3^{2+i}-5^{3+j}\not\equiv\pm2\pmod N\,.
-\end{equation}
-This contradicts the difference of the last two block terms. $\square$
+The first congruence gives $y\equiv2\pmod5$. Since $5^{25}\equiv1$ modulo $101$, the second gives $87\equiv24^5\equiv5^{10}\equiv36$ modulo $101$, a contradiction. Every adjacent pair is thus $25,27$, excluding two overlapping pairs. The product $675$ forces the factors in \eqref{answer}. $\square$
 
 \head{9. Formal verification boundary}
 The file \texttt{OddClassification.lean} combines these propositions with two independently verified families of exclusions. The first family consists of $3079$ instances of \eqref{gap}. The second consists of $1735$ direct tests, using further subdivisions in $T_5$ to shorten the enumeration. The kernel checks each residue extension, the entire progression within its stated bounds and a divisibility obstruction at every surviving endpoint.
 
-Two inputs to the general Lean theorem remain open. The proposition \texttt{AnalyticEstimate} supplies the bounds on $d,m,t$ and the lower bounds on $m$ at the listed heights. The proposition \texttt{TableCoverage} asserts that the size and prime-power conditions in Sections 4 and 5 put every remaining product into a verified row. This last implication is checked externally by integer computations and the construction of the rows. Neither input is installed as an axiom. The unconditional Lean results are \texttt{classifySmall} and \texttt{classifySmooth}.
+Two inputs to the general Lean theorem remain open. The proposition \texttt{AnalyticEstimate} supplies the bounds on $d,m,t$ and the lower bounds on $m$ at the listed heights. The proposition \texttt{TableCoverage} asserts that the size and prime-power conditions in Sections 4 and 5 put every remaining product into a verified row. This last implication is checked externally by integer computations and the construction of the rows. Neither input is installed as an axiom. The separate note \emph{Prime multiplicities in products of odd double factorials} proves the larger range $m\le9$ and the case of a pair containing a prime power in Lean without a search. See \texttt{classifyNine} and \texttt{classifyPrimePowerPair}.
 \begingroup\small
 \begin{thebibliography}{B}
 \setlength{\itemsep}{0pt}

@@ -1,4 +1,5 @@
 import OddClassification
+import OddStructure
 
 namespace DoubleFactorial
 
@@ -71,40 +72,6 @@ theorem twoSmall {a b c : Nat} (ord : a ≤ b) (small : a ≤ 256) :
   familiesIff ord (fun h e => bounded h small ord e)
 
 namespace Odd
-
-/-- Nonunits in nonincreasing order. The first alternative is the recurrence. -/
-def Families (c b : Nat) (xs : List Nat) : Prop :=
-  (c = b+2 ∧ c = value xs) ∨ (c = 27 ∧ b = 23 ∧ xs = [5,5,3])
-
-theorem allIff {c b : Nat} {xs : List Nat}
-    (hb : 3 ≤ b) (pb : b%2 = 1) (pc : c%2 = 1) (ne : xs ≠ []) (ch : chain b xs)
-    (elim : Solution c b xs → c = 27 ∧ b = 23 ∧ xs = [5,5,3]) :
-    df c = df b * value xs ↔ Families c b xs := by
-  constructor
-  · intro e
-    have big : 1 < value xs := by
-      cases xs with
-      | nil => contradiction
-      | cons x xs =>
-        have := ch.1
-        have := lower x
-        have := Nat.le_mul_of_pos_right (df x) (positive xs)
-        change 1 < df x * value xs
-        omega
-    have lt : b < c := by
-      apply Nat.lt_of_not_ge
-      intro le
-      have h := Nat.mul_lt_mul_of_pos_left big (pos b)
-      rw [Nat.mul_one,← e] at h
-      exact Nat.not_le_of_lt h (mono le)
-    by_cases g : c = b+2
-    · subst c
-      rw [df,Nat.mul_comm _ (value xs)] at e
-      exact Or.inl ⟨rfl,Nat.eq_of_mul_eq_mul_right (pos b) e⟩
-    · exact Or.inr (elim ⟨hb,pb,pc,by omega,ne,ch,e⟩)
-  · rintro (⟨rfl,eq⟩ | ⟨rfl,rfl,rfl⟩)
-    · rw [df,eq,Nat.mul_comm]
-    · exact example27.2.2.2.2.2.2
 
 theorem allSmallOrSmooth {c b : Nat} {xs : List Nat}
     (hb : 3 ≤ b) (pb : b%2 = 1) (pc : c%2 = 1) (ne : xs ≠ []) (ch : chain b xs)

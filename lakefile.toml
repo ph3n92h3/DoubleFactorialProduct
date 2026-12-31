@@ -4,7 +4,7 @@ defaultTargets = ["DoubleFactorialProof", "OddClassification"]
 
 [[lean_lib]]
 name = "DoubleFactorialProof"
-roots = ["Reduction", "Certificate", "Even", "Bounded", "Solution", "GapData", "OddGap", "OddProduct", "OddSieve", "OddSlots", "DirectData"]
+roots = ["Reduction", "Certificate", "Even", "Bounded", "Solution", "GapData", "OddGap", "OddProduct", "OddDivisibility", "OddSieve", "OddSlots", "DirectData"]
 
 [[lean_lib]]
 name = "GapLedger"
@@ -23,4 +23,9 @@ globs = ["DirectLedger", "DirectRows.+"]
 
 [[lean_lib]]
 name = "OddClassification"
-roots = ["OddFloors", "OddDirect", "OddSmooth", "OddClassification", "AllSolutions"]
+roots = ["OddFloors", "OddDirect", "OddOrders", "OddSevenOrders", "OddSmooth", "OddSeven", "OddRank", "OddValuation", "OddStructure", "OddPair", "OddClassification", "AllSolutions"]
+
+[[lean_lib]]
+name = "Coverage"
+roots = ["CoverArithmetic", "CoverDigits", "CoverLogs", "CoverPlane", "CoverCheck"]
+globs = ["CoverArithmetic", "CoverDigits", "CoverLogs", "CoverPlane", "CoverCheck", "LogRows.+"]

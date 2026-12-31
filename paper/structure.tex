@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164B64}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Prime multiplicities in products of odd double factorials}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\V}{\mathcal V}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\begin{document}
+{\LARGE\bfseries Prime multiplicities in products of\\odd double factorials\par}
+\medskip
+
+Let $b\ge u_1\ge\cdots\ge u_s\ge3$ and $c$ be odd positive integers, where $s\ge1$. Unit factors have been discarded and repeated indices are allowed. Consider
+\begin{equation}\label{eq}
+ c!!=b!!W\,,\qquad W=\prod_{i=1}^s u_i!!\,.
+\end{equation}
+We have $c>b$. At $c=b+2$ the equation holds precisely when $c=W$. We call this the recurrence case.
+
+\textbf{Theorem 1.} If $11\nmid W$, the only non-recurrence solution of \eqref{eq} is
+\begin{equation}\label{exception}
+ 27!!=23!!(5!!)^2 3!!\,.
+\end{equation}
+Thus every further solution outside the recurrence case would satisfy $11!!\mid W$. The hypothesis $11\nmid W$ is equivalent to $u_1\le9$. There is no bound on $c$, $b$ or $s$. The proof uses divisibility and multiplicative orders and does not enumerate endpoints, factorizations or lists of residue classes.
+
+\head{1. Multiplicities and short gaps}
+Xiao removes a common exponent by counting occurrences of a large prime in factorials \cite{X}. We use a comparison of valuations to handle even those factors containing several odd multiples of the prime.
+
+\textbf{Theorem 2.} Suppose $W^e$ is a product of odd double factorials, where $p$ is an odd prime and $e\ge1$. For every integer $k\ge0$,
+\begin{equation}\label{transport}
+ p^k\mid W\quad\Longleftrightarrow\quad(p!!)^k\mid W\,.
+\end{equation}
+The proof in Section 2 applies to every odd prime, regardless of the indices.
+
+For \eqref{eq} put $d=(c-b)/2$. Cancellation gives
+\begin{equation}\label{block}
+ W=\prod_{j=0}^{d-1}(c-2j)\,.
+\end{equation}
+Following the prime-power argument of Banthia \cite{B}, choose a term of maximal order at an odd prime $q$. Every other term has order at most that of its difference from the chosen term. The product of the absolute differences divides $2^{d-1}(d-1)!$. Thus, whenever $p^k\mid W$, some $0\le r<d$ satisfies
+\begin{equation}\label{slot}
+ v_q(c-2r)\ge k v_q(p!!)-v_q((d-1)!)\,.
+\end{equation}
+For example, $11^k\mid W$ forces $3^{3k}\mid W$, even if one residual factor contains several multiples of $11$. In Lean the same factorial loss follows by induction, subtracting the contributions of the two overlapping blocks of length $d-1$.
+
+\newpage
+\head{2. Comparison of valuations}
+For each integer $n\ge0$ let $O(n)$ be the product of the positive odd integers at most $n$. Thus $O(n)=n!!$ when $n$ is odd. For odd primes $q$ write $L_q(n)=v_q(O(n))$ and $h(t)=\fl{(t+1)/2}$. The multiples of $q$ in this product give
+\begin{equation}\label{layer}
+ L_q(n)=h(\fl{n/q})+L_q(\fl{n/q})\,.
+\end{equation}
+Iteration shows that $L_q(n)$ increases weakly with $n$ and decreases weakly with $q$. Also $(q-1)L_q(n)\le n-1$ for $n\ge1$. Indeed, if $t=\fl{n/q}\ge1$, induction gives $(q-1)L_q(n)\le(q-1)t+t-1\le n-1$. For $t=0$ the claim is immediate.
+
+\textbf{Dilation.} For $k\ge0$ and $n\ge q$ we have
+\begin{equation}\label{dilation}
+ L_q((2k+1)n)\ge(k+1)L_q(n)+k\bigl(h(\fl{n/q})-1\bigr)\,.
+\end{equation}
+To see this, apply \eqref{layer} repeatedly. For each layer with $t=\fl{n/q^j}\ge1$ we have $\fl{(2k+1)n/q^j}\ge(2k+1)t$ and
+\begin{equation}
+ h((2k+1)t)\ge(2k+1)h(t)-k=(k+1)h(t)+k(h(t)-1)\,.
+\end{equation}
+Sum over the layers, retaining the last nonnegative term only for $j=1$.
+
+\textbf{Comparison.} For all odd primes $p,q$ and all $n\ge0$,
+\begin{equation}\label{comparison}
+ L_p(n)L_q(p)\le L_q(n)\,.
+\end{equation}
+The left side vanishes when $n<p$ or $q>p$. If $R=L_q(p)=1$, monotonicity suffices. Suppose $R\ge2$. Then $h(\fl{p/q})\ge2$, since $\fl{p/q}\le2$ would make the second term of \eqref{layer} vanish. Write $t=\fl{n/p}$ and $k=h(t)-1$, so $2k+1\le t\le2k+2$. The size bound above gives
+\begin{equation}
+ 2R L_p(t)\le(p-1)L_p(t)\le t-1\le2k+1\,.
+\end{equation}
+Consequently $R L_p(t)\le k$. Applying \eqref{dilation} to $p$ yields
+\begin{equation}
+ L_q(n)\ge L_q((2k+1)p)\ge(k+1)R+k\ge R L_p(n)\,.
+\end{equation}
+
+\textit{Proof of Theorem 2.} Sum \eqref{comparison} over the indices of the factors of $W^e$. This gives $e v_q(W)\ge e v_p(W)v_q(p!!)$. Cancelling $e$ proves the forward implication of \eqref{transport} at every odd prime $q$. The reverse follows from $p\mid p!!$. $\square$
+
+\newpage
+\head{3. A gap of two between powers of three and five}
+We give the order calculations explicitly. To prove that the order of $a$ modulo $M$ is $h$, it suffices to check $a^h\equiv1$ and $a^{h/\ell}\not\equiv1$ for every prime $\ell\mid h$. Indeed the order divides $h$, and every proper divisor of $h$ divides some $h/\ell$.
+
+\textbf{Lemma 1.} Two integers at least $5$, each with prime divisors in $\{3,5\}$ and differing by two, must be $25$ and $27$.
+
+\textit{Proof.} They are odd and coprime, so they have the form $3^x$ and $5^y$, with $x\ge2$ and $y\ge1$. If $5^y=3^x+2$, reduction modulo $9$ gives $5^{y+1}\equiv1$. The order of $5$ is $6$ since its square and cube are $7$ and $8$ modulo $9$. Thus $y\equiv5\pmod6$. Modulo $7$ this gives $5^y\equiv3$ and $3^x\equiv1$. Since $3$ has order $6$ modulo $7$, $x$ is even. Both powers are then $1$ modulo $4$, a contradiction.
+
+Now let $3^x=5^y+2$. The value $y=1$ is impossible modulo $3$, and $y=2$ gives the asserted pair. Suppose $y\ge3$. The following fixed congruences certify the order of $3$ modulo $125$ and identify the exponent of $2$ in this cyclic group,
+\begin{equation}
+ 3^{100}\equiv1\,,\qquad 3^{50}\equiv-1\,,\qquad 3^{20}\equiv26\,,\qquad 3^{43}\equiv2\pmod{125}\,.
+\end{equation}
+Hence $x\equiv43\pmod{100}$. Since $3^{100}\equiv1$ modulo both $11$ and $101$, we obtain
+\begin{align}
+ 3^x\equiv5\pmod{11}&\quad\Longrightarrow\quad 5^y\equiv3\equiv5^2\pmod{11}\,,\\
+ 3^x\equiv26\pmod{101}&\quad\Longrightarrow\quad 5^y\equiv24\pmod{101}\,.
+\end{align}
+The order of $5$ modulo $11$ is $5$, so $y\equiv2\pmod5$. But $5^{25}\equiv1\pmod{101}$, giving the contradiction
+\begin{equation}
+ 87\equiv24^5\equiv5^{5y}\equiv5^{10}\equiv36\pmod{101}\,.
+\end{equation}
+This proves the lemma. $\square$
+
+\textbf{The case $7\nmid W$.} Each residual index is at most $5$. Every adjacent pair in \eqref{block} has the form in Lemma 1. Two overlapping pairs would have different larger terms, although each must end at $27$. Thus $d=2$, $c=27$ and $b=23$. Since $675=3^3 5^2$, the two factors of $5$ force two copies of $5!!$ and the remaining factor is $3!!$.
+
+\newpage
+\head{4. Allowing the prime seven}
+Suppose $7\mid W$ and $11\nmid W$. Then $7\le u_1\le9$ and every term of the block is at least $9$. Each residual factor containing $7$ contributes exactly one $7$ and contains $7!!=105$. In particular
+\begin{equation}\label{orders}
+ W=3^x5^y7^z\,,\qquad x\ge z\,,\qquad y\ge z\ge1\,.
+\end{equation}
+
+\textbf{Excluding a triple.} Any three consecutive terms $a,a+2,a+4$ are pairwise coprime. If the middle term is prime to $7$, one of the adjacent pairs has no factor of $7$. By Lemma 1 that pair is $25,27$. The third term would be $23$ or $29$, both prime to $105$. If the middle term contains $7$, the other two are $3^i$ and $5^j$ differing by four. Modulo $5$ we get $3^i\equiv\pm1$, so $i$ is even. If $5^j=3^i+4$, then $j$ is even by reduction modulo $3$, impossible since both odd squares are $1$ modulo $8$. Otherwise
+\begin{equation}
+ (3^{i/2}-2)(3^{i/2}+2)=5^j\,.
+\end{equation}
+Both factors exceed one since $5^j\ge9$, so $5$ divides their difference $4$. This excludes $d\ge3$.
+
+\textbf{Excluding a pair.} The two coprime terms split the three primes into a singleton and a pair. The singleton cannot be $7$ since $3^x5^y\ge15^z>7^z+2$. If it is $5$, then $5^y\equiv\pm2$ with the same sign modulo $3$ and $7$. Modulo $3$ the positive sign requires odd $y$ and the negative sign even $y$. Cubing modulo $7$ gives $(-1)^y\equiv\pm1$, which requires the opposite parity.
+
+It remains to compare $3^x$ with $B=5^y7^z$. If $3^x=B+2$, then $3^x\equiv2$ modulo $5$ and $7$. Squaring modulo $5$ forces odd $x$, while cubing modulo $7$ forces even $x$. Therefore $B=3^x+2$. Reduction modulo $5$ forces odd $x$. Modulo $4$ we now have $B\equiv1$, so $z$ is even. By \eqref{orders}, $y\ge z\ge2$. It follows that
+\begin{equation}
+ 3^x\equiv-2\equiv3^{13}\pmod{25}\,.
+\end{equation}
+The order is $20$ since $3^{10}\equiv-1$ and $3^4\equiv6$ modulo $25$. Thus $x\equiv13\pmod{20}$ and $B\equiv3^{13}+2\equiv7\pmod{11}$. Yet $5^5\equiv1$ and $7^5\equiv-1$ modulo $11$, giving $B^5\equiv1$ because $z$ is even. This contradicts $7^5\equiv-1$ and proves Theorem 1. $\square$
+
+The proof so far concerns the prime divisors of the whole block. We next give an exclusion based on a single term, allowing arbitrarily large primes in the remaining terms.
+
+\newpage
+\head{5. A prime power in the block}
+\textbf{Theorem 3.} Suppose \eqref{eq} holds with $d\ge2$. If any term of \eqref{block} is a power $p^k$ of a prime, $k\ge1$, then $p\le4d$. For $d=2$ the only solution with such a term is \eqref{exception}. In particular $a!!=(c-2)c$ is impossible for odd $3\le a\le c-4$ if either term is a prime power.
+
+\textit{Proof.} By Theorem 2 we have $(p!!)^k\mid W$. If $p>4d$, the last $d$ factors of $p!!$ are at least $p-2d+2$, while the earlier ones include $3,5,\ldots,2d+1$. Thus
+\begin{equation}
+ p!!\ge\bigl(3(p-2d+2)\bigr)^d>(p+2d)^d\,.
+\end{equation}
+But $c\le p^k+2(d-1)<(p+2d)^k$, contradicting $(p!!)^k\le W\le c^d$.
+
+Now let $d=2$ and write $W=p^k w$ with $|p^k-w|=2$. If $p\ge7$, then $((p-2)!!)^k\mid w$, whereas $(p-2)!!\ge3(p-2)>p+2$. This is impossible. By Theorem 1 we need only consider $11!!\mid W$. The case $p=5$ is excluded by the incompatible parities modulo $3$ and $7$ in Section 4, since $21\mid w$.
+
+Let $p=3$. We have $55\mid w$. The case $3^k=w+2$ would give $1\equiv(3^k)^5\equiv2^5\equiv-1$ modulo $11$. Hence $w=3^k+2$ and
+\begin{equation}
+ 3^k\equiv9\pmod{11}\,,\qquad 3^k\equiv3\pmod5\,.
+\end{equation}
+The orders of $3$ are $5$ and $4$, respectively. Thus $k\equiv17\pmod{20}$, so $3^k\equiv3^{17}\equiv13$ modulo $25$. In particular $25\nmid W$. At most one residual index reaches $5$ and none reaches $15$, since $25\mid15!!$. Every other residual factor equals $3$. As $3\nmid w$, we obtain
+\begin{equation}
+ 3^{17}+2\le w\le13!!=135135\,,
+\end{equation}
+a contradiction. The exception has both terms prime powers and needs three residual factors, ruling out a single $a!!$. $\square$
+
+\textbf{Formal scope.} The Lean result \texttt{Odd.remaining} in \texttt{OddPair.lean} reduces the classification to blocks with $11!!\mid W$ satisfying the prime-power restrictions above. This leaves pairs with two or more distinct primes in each term and longer blocks. These cases remain open in this argument.
+\begingroup\small\raggedright
+\begin{thebibliography}{B}
+\setlength{\itemsep}{0pt}
+\bibitem[X]{X} C. Xiao, \emph{A proof and generalization of Hickerson's conjecture on products of factorials}, \texttt{hickerson-lean}, revised manuscript, Section 1.
+\bibitem[B]{B} R. Banthia, \emph{Factorials that are products of factorials}, \texttt{power-factorials}, \texttt{classification.tex}, Section 1.
+\end{thebibliography}
+\endgroup
+\end{document}

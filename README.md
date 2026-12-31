@@ -2,6 +2,25 @@
 
 [Odd products (PDF)](paper/odd.pdf) · [LaTeX](paper/odd.tex) · [Lean equivalences](AllSolutions.lean) · [Remaining inputs](OddClassification.lean)
 
+## Structural proof in Lean 4
+
+[English note (PDF)](paper/structure.pdf) · [LaTeX](paper/structure.tex) · [Remaining cases](OddPair.lean)
+
+For odd indices write $c!!=b!!W$, with $b$ the largest index on the right and $W$ the product of the remaining nonunit factors. Set $d=(c-b)/2$. The following results use no search over endpoints, factor lists or residue tables. The proofs use induction, divisibility, and fixed congruences that certify multiplicative orders.
+
+* [`Odd.primePowerIff`](OddStructure.lean) proves $p^k\mid W\iff(p!!)^k\mid W$ for any odd prime $p$ whenever $W^e$ is a product of odd double factorials and $e>0$. The proof uses [a comparison of Legendre sums](OddRank.lean) and [exact valuations](OddValuation.lean). There is no restriction on the indices relative to $p$.
+* [`Odd.allAwayEleven`](OddStructure.lean) gives both directions of the classification when $11\nmid W$, equivalently when every residual index is at most 9. In particular all multiplicities and both endpoints may be arbitrarily large.
+* [`Odd.classifyPrimePowerPair`](OddPair.lean) proves that at $d=2$, if either $c$ or $c-2$ is a prime power, the sole representation is $25\cdot27=(5!!)^2 3!!$. Thus [`Odd.noSinglePair`](OddPair.lean) excludes the two-factor equation in this case. For general $d\ge2$, [`Odd.primePowerBase`](OddPair.lean) forces $p\le4d$ for any block term $p^k$.
+
+**The unrestricted classification remains open in this proof.** [`Odd.remaining`](OddPair.lean) gives the exact remaining implication. A further non-recurrence solution must have $11!!\mid W$. For a pair both terms must have at least two distinct prime divisors. For longer blocks every prime-power term must satisfy the bound above.
+
+To check only this argument, run the following commands from this directory.
+
+```sh
+lake build OddPair
+lake env leanchecker --fresh -v OddPair
+```
+
 ## Odd products with repetitions
 
 Delete unit factors, retain repetitions and order the indices as $b\ge u_1\ge\cdots\ge u_s\ge3$ with $s\ge1$. Write $m=u_1$. If all indices are odd, the recurrence family has $c=b+2=\prod_i u_i!!$. The proposed unique exception is
@@ -27,6 +46,8 @@ The unrestricted theorem [`Odd.allConditional`](AllSolutions.lean) takes two arg
 2. [`TableCoverage`](OddClassification.lean) puts every residual product meeting the numerical bounds into a checked row. This is a finite implication about sizes and prime powers. It does not assume equality with a consecutive block.
 
 The corresponding [`twoConditional`](AllSolutions.lean) also takes the ordinary factorial theorem `HickersonBound`. None of these arguments is declared as an axiom. An axiom report for a theorem with arguments does not certify the arguments.
+
+The optional `lake build CoverCheck` target develops arithmetic and checks for the table approach. [`multi/logs.py`](multi/logs.py) generates its logarithm data. These modules do not prove `TableCoverage` and are independent of the structural proof.
 
 ### Reproduction
 
