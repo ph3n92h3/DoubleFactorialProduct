@@ -1,4 +1,52 @@
-# A double factorial as a product of two double factorials
+# Products of double factorials
+
+[Odd products (PDF)](paper/odd.pdf) · [LaTeX](paper/odd.tex) · [Lean equivalences](AllSolutions.lean) · [Remaining inputs](OddClassification.lean)
+
+## Odd products with repetitions
+
+Delete unit factors, retain repetitions and order the indices as $b\ge u_1\ge\cdots\ge u_s\ge3$ with $s\ge1$. Write $m=u_1$. If all indices are odd, the recurrence family has $c=b+2=\prod_i u_i!!$. The proposed unique exception is
+
+$$27!!=23!!(5!!)^2 3!!.$$
+
+The [English manuscript](paper/odd.pdf) gives a computer-assisted deduction for unrestricted indices using two spectral inequalities from [Ju's preprint](https://hexagonmath.org/pdf/2612.05363v1). Section 2 states the exact external input. The row comparison in [audit_ju.py](multi/audit_ju.py) checks the numerical coefficients against [level.inc](https://github.com/fbhou/abc-five-halves/blob/main/source/level.inc). It does not prove the spectral inequalities.
+
+**Lean verification is partial.** The default build uses Lean 4.34.1 and the core library. The following results have no analytic or computational hypotheses.
+
+| Theorem in `DoubleFactorial` | Scope |
+|---|---|
+| [`Odd.classifySmall`](OddSmall.lean) | Odd non-recurrence classification for every $c<65536$, with no bound on the number of factors. |
+| [`Odd.classifySmooth`](OddSmooth.lean) | The same conclusion for $m\le5$, with arbitrary $b,c$ and multiplicities. |
+| [`Odd.allSmallOrSmooth`](AllSolutions.lean) | Both directions, including the recurrence family, in the union of these cases. |
+| [`Odd.slot`](OddSlots.lean) | A prime power left after the factorial correction divides an individual block term. |
+| [`Odd.coveredImpossible`](OddClassification.lean) | Any large representation meeting a listed row leads to a contradiction. The kernel checks all 3,079 gap rows and 1,735 direct CRT rows. |
+| [`twoSmall`](AllSolutions.lean) | Both directions for $0\le a\le b$ with $a\le256$, including the two unit indices and both parities. |
+
+The unrestricted theorem [`Odd.allConditional`](AllSolutions.lean) takes two arguments which are still unproved in Lean.
+
+1. [`AnalyticEstimate`](OddClassification.lean) supplies the bounds on $m,d,\lfloor\log_2 c\rfloor$ and the [height-dependent lower bounds](OddFloors.lean) on $m$ for $c\ge65536$, $m\ge7$.
+2. [`TableCoverage`](OddClassification.lean) puts every residual product meeting the numerical bounds into a checked row. This is a finite implication about sizes and prime powers. It does not assume equality with a consecutive block.
+
+The corresponding [`twoConditional`](AllSolutions.lean) also takes the ordinary factorial theorem `HickersonBound`. None of these arguments is declared as an axiom. An axiom report for a theorem with arguments does not certify the arguments.
+
+### Reproduction
+
+Run from this directory. The first Python check replays the manuscript computation. The second reads back the checked-in Lean moduli, verifies their presence in the ledgers, and checks the coverage calculations outside Lean. The low pair intervals are subdivided further by the 5-adic order for the Lean version, accounting for the different row counts.
+
+```sh
+lake build
+lake env leanchecker -v AllSolutions OddClassification
+python multi/check.py
+python multi/audit_tables.py
+python multi/audit_ju.py path/to/level.inc
+```
+
+The last command needs the external table linked above. The first four work offline. The expected Python output includes 647 file intervals, 3,079 gap certificates, 1,387 direct searches and 940,087 endpoint tests with repetitions. The sole output tuple is `(27, (23, 5, 5, 3))`.
+
+PowerShell users can run `./verify-odd.ps1` for the build and both integer audits. Add `-Replay` to replay all declarations imported by `AllSolutions` in a fresh environment. Add `-LevelTable path/to/level.inc` to include the external coefficient check.
+
+The Lean inputs are already included. To regenerate them use `python multi/small.py`, `python multi/emit.py`, `python multi/direct.py` and `python multi/floors.py`, then rebuild and repeat the audits. The optional search programs [find.py](multi/find.py), [boxes.py](multi/boxes.py) and [make.py](multi/make.py) use python-flint and gmpy2. Neither package is needed for verification. Compile the second manuscript with `tectonic paper/odd.tex`.
+
+## Two factors
 
 [English manuscript (PDF)](paper/product.pdf) · [LaTeX](paper/product.tex) · [Lean statements](Solution.lean)
 
@@ -9,7 +57,7 @@ For positive integers with $a\le b$, the complete list of solutions to $c!!=a!!b
 
 Swap the first two entries to recover all ordered triples. If zero is allowed, $0!!=1!!=1$ permits replacing any entry 1 by 0 independently. No further solutions arise.
 
-## Computer-assisted proof
+### Computer-assisted proof
 
 The manuscript uses [Xiao’s revised paper](../hickerson-lean/paper/revised/hickerson.tex) and the valuation method in [Banthia’s classification](../power-factorials/paper/classification.tex). For odd indices the main extra estimate comes from applying a height inequality to $(x-2)(x+2)$ and $x^2$. This makes the search finite in the smaller index, independently of the size of $c$.
 
@@ -32,7 +80,7 @@ d=3..32, a<8000000, 48 primes [8000009,8000683], rejected by size=1, survivors=0
 
 The length is $d=(c-b)/2$. Each worker intersects necessary conditions for its own moduli, then the program intersects the workers' results. For $d=2$ it uses the image of $y^2-1$. For $3\le d\le32$ bit $d-2$ records whether the target belongs to the image of a length-$d$ product modulo every prime tried. Residue products are below $130000000^2+64\cdot130000000$, within signed 64-bit range. The short-index and final size checks use arbitrary-precision integers. The only modular survivor has $13!!=7\cdot9\cdot11\cdot13\cdot15<13^5$, contradicting the ordering.
 
-## Lean 4 verification
+### Lean 4 verification
 
 The default build uses Lean 4.34.1 with no additional packages.
 

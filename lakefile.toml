@@ -1,7 +1,26 @@
 name = "double-factorial-product"
 version = "0.1.0"
-defaultTargets = ["DoubleFactorialProof"]
+defaultTargets = ["DoubleFactorialProof", "OddClassification"]
 
 [[lean_lib]]
 name = "DoubleFactorialProof"
-roots = ["Reduction", "Certificate", "Even", "Bounded", "Solution"]
+roots = ["Reduction", "Certificate", "Even", "Bounded", "Solution", "GapData", "OddGap", "OddProduct", "OddSieve", "OddSlots", "DirectData"]
+
+[[lean_lib]]
+name = "GapLedger"
+roots = ["GapLedger", "GapRows"]
+globs = ["GapLedger", "GapRows.+"]
+
+[[lean_lib]]
+name = "OddSmall"
+roots = ["OddSmall", "SmallRows"]
+globs = ["OddSmall", "SmallRows.+"]
+
+[[lean_lib]]
+name = "DirectLedger"
+roots = ["DirectLedger", "DirectRows"]
+globs = ["DirectLedger", "DirectRows.+"]
+
+[[lean_lib]]
+name = "OddClassification"
+roots = ["OddFloors", "OddDirect", "OddSmooth", "OddClassification", "AllSolutions"]
