@@ -4,7 +4,7 @@ import OddClasses
 namespace DoubleFactorial.Odd.Uniform
 open Rank
 
-private theorem squarePart (n : Nat) (hn : 0<n) :
+theorem squarePart (n : Nat) (hn : 0<n) :
     ∃ D y : Nat, 0<D ∧ 0<y ∧ n=D*(y*y) ∧ ∀ a : Nat, 1<a → ¬ a*a ∣ D := by
   induction n using Nat.strongRecOn with
   | ind n ih =>
@@ -23,7 +23,7 @@ private theorem squarePart (n : Nat) (hn : 0<n) :
       exact ⟨D,a*y,p,Nat.mul_pos (by omega) q,by rw [e,f]; ac_rfl,free⟩
     exact ⟨n,1,hn,by decide,by simp,fun a h d => has ⟨a,h,d⟩⟩
 
-private theorem exactAt {q : Nat} (hp : PrimeDivisor q) (big : 1<q) (n : Nat) (hn : 0<n) :
+theorem exactAt {q : Nat} (hp : PrimeDivisor q) (big : 1<q) (n : Nat) (hn : 0<n) :
     ∃ e, Exact q e n := by
   induction n using Nat.strongRecOn with
   | ind n ih =>

@@ -45,7 +45,7 @@ theorem spacing {D u v x y : Nat} (hd : 0<D) (hv : 0<v) (hy : 0<y)
   have := Nat.mul_le_mul_left u ha
   omega
 
-private theorem pigeon (K : Nat) (f : Nat → Nat)
+theorem pigeon (K : Nat) (f : Nat → Nat)
     (bound : ∀ i, i≤K → 0<f i ∧ f i≤K)
     (sep : ∀ i j, i<j → j≤K → f i≠f j) : False := by
   induction K generalizing f with

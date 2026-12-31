@@ -26,13 +26,26 @@ For $d\ge2$ let $a_i=b+2i$, $w_i=a_i a_{i+1}$ and $x_i=a_i+1$. The following the
 * [`pairCompanion`](OddCompanion.lean) shows that for $d=2$ and $W=Dy^2$, every positive solution of $s^2-Dt^2=1$ satisfies $\gcd(s,p!!)=1$ for every odd prime $p\mid W$. [`pairBound`](OddUniform.lean) gives an explicit bound on $W$ in terms of any such $s$.
 * [`boundedClasses`](OddClasses.lean) bounds $W$ uniformly over all lengths when the squarefree parts of the adjacent products stay bounded. [`largeOddOrder`](OddEscape.lean) shows that in any unbounded family, primes occurring to odd order in adjacent products must be unbounded as well. Their even-order prime factors are unrestricted.
 
-The case $n=1$ satisfies the index inequality, and the square classes can vary with $W$. These restrictions do not exclude the entire $13!!\mid W$ branch.
+### Moving square classes at index one
+
+[English note (PDF)](paper/moving.pdf) · [LaTeX](paper/moving.tex) · [Reversible walk](OddCycle.lean) · [Pell height](OddContinuant.lean)
+
+Here $m=u_1$ is the greatest residual index. For a chosen $D$ with $w_i=Dy^2$, index one means that $y$ is the least positive second coordinate of a Pell solution. The squarefree choice of $D$ gives the strongest restrictions. Without the minimality requirement, the original expansion predicate always allows index one.
+
+* [Theorems noFirstPower and superlinear](OddFundamental.lean) use a positive Pell solution of height at most $3^{2D}/2$ for every $D\equiv3\pmod4$. At $d=2$ and index one, $3^a+2k\le m+2$ implies $ak<4D$. In particular $m\ge2\cdot3^{16A}$ forces $D>Am$ for every nonnegative integer $A$.
+* [Theorem twoLarge](OddMoving.lean) takes $A=(2L+1)!!$ in this last implication. If $D$ is squarefree, at least two distinct primes above $L$ occur to odd order in $W$. [Theorem movingAll](OddMoving.lean) proves $dD>Am$ whenever $m\ge2\cdot3^{16(A+1)A}$ and any adjacent centre has index one for $D$.
+* [Theorem effectiveBound](OddFundamental.lean) gives $v_3(W)\le26K+14$ whenever all adjacent squarefree parts are at most $K$, independently of the indices of the Pell solutions.
+* [Theorem jointWitness](OddJoint.lean) gives the lower bounds for general indices with $Dn$ in place of $D$. The same squarefree coefficient and odd index satisfy $n\le114L$ for $m\le3^L$.
+* [Theorems noSmallUnit and noShortDivision](OddRadical.lean) use the squarefree bound $D\le4^m$ at $d=2$. When $W\ge4^{2mA}$, a positive Pell solution with first coordinate at most $D^A$ excludes index one. In particular $W\ge4^{4m}$ excludes index one if $D=r^2+\delta$ with $r,\delta>0$ and $\delta\mid2r$.
+* [Theorem highBoth](OddRadical.lean) holds for every index at $d=2$. If $W\ge4^{2m(k+1)}$, each term is divisible by a prime power $p^{k+1}$. The prime may depend on the term.
+
+The case of larger squarefree parts remains unresolved. These bounds do not exclude the entire $13!!\mid W$ branch.
 
 To check the structural arguments, including the uniform results, run the following commands from this directory.
 
 ```sh
-lake build OddCompanion
-lake env leanchecker --fresh -v OddCompanion
+lake build OddRadical
+lake env leanchecker --fresh -v OddRadical
 ```
 
 ## Odd products with repetitions

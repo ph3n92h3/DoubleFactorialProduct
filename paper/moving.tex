@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164B64}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Moving square classes in products of odd double factorials}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\V}{\mathcal V}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\begin{document}
+{\LARGE\bfseries Moving square classes in products of\\odd double factorials\par}
+\medskip
+
+Let $b\ge m=u_1\ge\cdots\ge u_s\ge3$ be odd, with $s\ge1$. We study the identity left after cancelling the greatest double factorial on the right,
+\begin{equation}\label{block}
+ W=\prod_{j=1}^s u_j!!=\prod_{i=1}^d a_i\,,\qquad a_i=b+2i\,,\qquad d\ge2\,.
+\end{equation}
+Each pair of neighbours gives an even centre $x_i=a_i+1$ and a Pell equation
+\begin{equation}\label{pell}
+ w_i=a_i a_{i+1}=x_i^2-1=Dy^2\,,\qquad D,y>0\,.
+\end{equation}
+For a chosen $D$, index one means that $y$ is the least positive second coordinate of a positive solution of $x^2-Dy^2=1$. Indeed, the first power of the fundamental unit is the unit itself. The choice of representative matters. Taking $D=w_i$ always gives $y=1$. The strongest application below takes $D$ to be the squarefree part of $w_i$.
+
+\head{A lower bound for a varying squarefree part}
+For $d=2$ write $x=b+3$. If $x$ has index one for $D$, then
+\begin{equation}\label{height}
+ W=x^2-1<3^{4D}\,.
+\end{equation}
+In particular, for all nonnegative integers $a,k,A$,
+\begin{align}
+ 3^a+2k\le m+2 &\implies ak<4D\,,\label{tail}\\
+ m\ge2\cdot3^{16A} &\implies D>Am\,.\label{slope}
+\end{align}
+The same inequalities apply as $D$ varies from one representation to the next. They exclude every family with bounded $D/m$ and unbounded $m$ from having index one throughout.
+
+The key estimate, proved on the next page, gives a positive solution $(s_0,t_0)$ with $s_0\le3^{2D}$ whenever $D\equiv3\pmod4$. This congruence follows from \eqref{pell} because $x_i$ is even and $y$ is odd. Minimality gives $y\le t_0$ and hence $x_i\le s_0$. For $d=2$ this proves \eqref{height}. For $a\ge1$ the largest $k$ factors of $m!!$ are all at least $3^a$ under the hypothesis of \eqref{tail}. Thus
+\begin{equation}
+ 3^{ak}\le m!!\le W<3^{4D}\,.
+\end{equation}
+The case $a=0$ is immediate. Taking $a=16A$ and $k=\lceil m/4\rceil$ proves \eqref{slope}. The argument uses only inequalities for arbitrary integers. It requires no list of possible products or fundamental units.
+
+\head{Consequences for prime divisors}
+Every prime divisor $p$ of $D$ divides $W$, so $p\le m$. Under \eqref{slope} we obtain $D/p>A$ for every such $p$. In particular even a varying prime cannot account for all the growth of $D$. A precise consequence for odd valuations appears on page~3.
+
+\newpage
+{\Large\bfseries A short positive solution for each class\par}
+\medskip
+
+Write $D=r^2+\delta$ with $r\ge1$ and $1\le\delta\le2r$. We prove $2s_0\le3^{2D}$ by a subtractive continued fraction. All steps of the proof in Lean use natural numbers.
+
+\head{Reversibility and return}
+Consider triples $(q,h,k)$ of nonnegative integers satisfying
+\begin{equation}\label{cell}
+ 1\le q\le h\le2r\,,\qquad qk+h^2=\delta+2rh\,.
+\end{equation}
+Start at $(1,2r,\delta)$. Put $j=h-q$ and $\ell=k+h+j-2r$. Substitution gives $q\ell=\delta+j(2r-j)>0$. The transition is
+\begin{equation}\label{step}
+ (q,h,k)\longmapsto
+ \begin{cases}
+ (q,j,\ell) & \text{if }q\le j\,,\\
+ (\ell,2r-j,q) & \text{if }j<q\,.
+ \end{cases}
+\end{equation}
+In terms of $z=(\sqrt D+h-r)/q$ the operations are $z-1$ and $1/(z-1)$, respectively. In the second case put $u=2r-j$. Since $q\le u$, the identity $q\ell=\delta+ju$ implies $\ell>j$. Also $\ell\le u$, since otherwise $q\ell\ge(j+1)(u+1)=ju+2r+1$. Both images therefore satisfy \eqref{cell}.
+
+In the first image the sum of the first two entries is at most $2r$, and in the second it exceeds $2r$. The image thus determines the branch and recovers $q,j,\ell$, hence $h,k$. The transition is injective. Since $q,h$ determine $k$, the code $h(h-1)/2+q$ lies in $[1,2r^2+r]$ and distinguishes the states. The pigeonhole principle gives a repeated state. Cancelling the common initial steps yields a return to the starting state after $N$ steps with $1\le N\le2r^2+r$.
+
+\head{The norm and the height}
+Starting with $(C,E)=(0,1)$, send it to $(C,C+E)$ in the first branch and to $(C+E,C)$ in the second. Direct substitution in \eqref{step} preserves the following expression in the first branch and reverses its sign in the second,
+\begin{equation}
+ qE^2+2(h-r)CE-kC^2\,.
+\end{equation}
+Its initial value is one. Each step at most doubles $C+E$, and the last step is in the second branch since $1+2r>2r$. Thus $C>0$ on return. At that point
+\begin{equation}
+ (rC+E)^2-DC^2=\pm1\,.
+\end{equation}
+The negative sign is impossible modulo four, since $D\equiv3\pmod4$ would give a sum of two squares congruent to three. Taking $s_0=rC+E$ and $t_0=C$ gives
+\begin{equation}
+ 2s_0\le 2r\cdot2^N\le2^{1+r+N}\le2^{3D}\le3^{2D}\,,
+\end{equation}
+where $2r\le r^2+1$ and $N\le2r^2+r$.
+
+\newpage
+{\Large\bfseries Prime support and longer blocks\par}
+\medskip
+
+\head{Two primes of odd valuation}
+Suppose $d=2$, the centre has index one and $D$ is squarefree. Given any integer $L\ge0$, set $A=(2L+1)!!$. Then
+\begin{equation}
+ m\ge2\cdot3^{16A}\ \Longrightarrow\
+ \#\{q>L:q\text{ prime and }v_q(W)\text{ odd}\}\ge2\,.
+\end{equation}
+Indeed, these primes are precisely the primes above $L$ dividing $D$. If there were at most one, let $P$ be that prime or one if there is none. Squarefreeness gives $D\mid AP$ because all the smaller primes are odd. Since $P\le m$, this contradicts \eqref{slope}. The Lean theorem allows an arbitrary prime to be discarded before finding another.
+
+\head{A first power anywhere in the block}
+Suppose $x_i$ has index one for $D$ at any position $1\le i<d$. For all nonnegative integers $A$ we have
+\begin{equation}\label{moving}
+ m\ge2\cdot3^{16(A+1)A}\ \Longrightarrow\ dD>Am\,.
+\end{equation}
+If $dD\le Am$, then $d\le Am$ and $m\le b<x_i\le3^{2D}$. Consequently $b+2d\le(1+2A)3^{2D}\le3^{2A+2D}$. The same top $k=\lceil m/4\rceil$ factors as before now give
+\begin{equation}
+ 3^{4(A+1)Am}\le m!!\le W\le3^{(2A+2D)d}\le3^{2(A+1)Am}\,.
+\end{equation}
+This is impossible since $Am\ge dD>0$. Neither the position nor the length is fixed.
+
+\head{A bound independent of the Pell index}
+Let $T=v_3(W)$ and $f=\lfloor(d-1)/2\rfloor$. The common-pair estimate of the companion note \emph{Uniform Pell restrictions on products of odd double factorials} selects one $i$ that works for every odd prime power $p^k\mid W$. Applying the positive solution constructed on page~2 with height parameter $2D$ gives, for every $D$ representing that pair,
+\begin{equation}
+ T\le24D+2f+14\,,\qquad k(p-1)\le6(24D+2f+14)\,.
+\end{equation}
+If all adjacent squarefree parts are at most $K$, the spacing argument in that note gives $d\le2K+1$. Hence $T\le H=26K+14$ and $W\le(6H+1)^{3H}$. This is a consequence of a bound on the classes. The case of arbitrarily large classes satisfying \eqref{tail} or \eqref{moving} remains unresolved, including in the branch $13!!\mid W$.
+
+\head{Allowing any fundamental index}
+Let $x_i=X_n$ for a power of the fundamental solution $(u,v)$. The norm identities give $DvY_j\le uX_j$, so $X_{j+1}=uX_j+DvY_j\le2uX_j$. Hence $x_i\le(2u)^n\le3^{2Dn}$. The proofs of \eqref{tail} and \eqref{moving} go through with $Dn$ in place of $D$. The theorem \texttt{jointWitness} constructs a single position, squarefree $D$ and odd $n$ satisfying these restrictions together with $n\le114L$ whenever $m\le3^L$.
+
+\newpage
+{\Large\bfseries Excluding classes with small fundamental units\par}
+\medskip
+
+For a pair, $d=2$, write $W=Dy^2$ with $D$ squarefree. The next restriction applies even when $D$ is much larger than $m$. For every nonnegative integer $A$, if $x=b+3$ has index one, then
+\begin{equation}\label{polynomial}
+ W\ge4^{2mA}\ \Longrightarrow\ s>D^A\quad\text{for every positive solution of }s^2-Dt^2=1\,.
+\end{equation}
+The assumption on $W$ follows, for example, from $m\ge2\cdot3^{12A}$. Indeed the largest $\lceil m/4\rceil$ factors of $m!!$ give $W\ge3^{3Am}\ge4^{2Am}$. The criterion also applies for smaller $m$ when the remaining factors make $W$ large enough.
+
+\head{Bounding the squarefree part}
+For each $m$ there exists a positive integer $B_m\le4^m$ divisible by every prime at most $m$. For $m\le1$ take $B_m=1$. Otherwise put $a=\lfloor m/2\rfloor$ and $h=\lceil m/2\rceil$. Using the inductive hypothesis at $h$, take
+\begin{equation}
+ B_m=B_h\binom{m}{a}\le 2^{2h+m-1}\le4^m\,.
+\end{equation}
+The bound $\binom{m}{a}\le2^{m-1}$ follows by induction from Pascal's identity for $m\ge1$. Each prime between $h$ and $m$, excluding $h$, divides $m!$ and is coprime to $a!h!$. This proves the assertion. It uses no table of primes.
+
+All prime divisors of $W$ are at most $m$. Therefore $D\mid B_m$. Under the hypothesis of \eqref{polynomial} we have $D^A\le4^{mA}<x$ since $x^2=W+1$. Minimality gives $x\le s$, proving \eqref{polynomial}.
+
+\head{An infinite family of classes}
+Suppose $D=r^2+\delta$ with $r,\delta>0$ and $\delta\mid2r$. Write $k=2r/\delta$. Then
+\begin{equation}
+ (rk+1)^2-Dk^2=1\,,\qquad rk+1\le2r^2+1\le D^2\,.
+\end{equation}
+Thus $W\ge4^{4m}$ excludes index one in this entire family by \eqref{polynomial} with $A=2$. For the same size condition both $b+2$ and $b+4$ must have a prime square divisor, regardless of the index. More generally, if $W\ge4^{2m(k+1)}$, each term has a divisor $p^{k+1}$ for some prime $p$. Otherwise one term divides $B_m^k$ and is at most $4^{mk}$, whereas $x>4^{m(k+1)}$. The two primes can differ.
+
+\head{Formalization}
+The modules \texttt{OddCycle} and \texttt{OddContinuant} establish the Pell bound. The applications are in \texttt{OddFundamental}, \texttt{OddMoving}, \texttt{OddJoint} and \texttt{OddRadical}.
+\end{document}

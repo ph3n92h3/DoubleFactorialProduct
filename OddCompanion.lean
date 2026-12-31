@@ -11,7 +11,7 @@ def Companion (w s : Nat) : Prop :=
 
 namespace Uniform
 
-private theorem oddIndex {D u v n : Nat} (g : UnitEq D u v) (e : 2 ∣ X D u v n) :
+theorem oddIndex {D u v n : Nat} (g : UnitEq D u v) (e : 2 ∣ X D u v n) :
     ¬2 ∣ n := by
   rintro ⟨m,rfl⟩
   rw [Nat.two_mul,(Units.add D u v m m).1,norm g m,Nat.mul_assoc D] at e

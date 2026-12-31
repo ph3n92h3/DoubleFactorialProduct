@@ -28,6 +28,7 @@ roots = [
   "OddRank", "OddValuation", "OddStructure", "OddPair", "OddPell", "OddCharacters",
   "OddFour", "OddWindow", "OddThirteen", "OddUnits", "OddDescent", "OddMass",
   "OddUniform", "OddClasses", "OddEscape", "OddIndex", "OddCompanion",
+  "OddCycle", "OddContinuant", "OddFundamental", "OddMoving", "OddJoint", "OddRadical",
   "OddClassification", "AllSolutions"
 ]
 
