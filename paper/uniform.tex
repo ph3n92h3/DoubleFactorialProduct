@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164B64}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Uniform Pell restrictions on products of odd double factorials}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\V}{\mathcal V}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\begin{document}
+{\LARGE\bfseries Uniform Pell restrictions on products of\\odd double factorials\par}
+\medskip
+
+Take odd integers $b\ge u_1\ge\cdots\ge u_s\ge3$, with $s\ge1$, and let $d\ge2$. After cancellation of $b!!$, the non-recurrence equation becomes
+\begin{equation}\label{eq}
+ W=\prod_{i=1}^d a_i=\prod_{j=1}^s u_j!!\,,\qquad a_i=b+2i\,.
+\end{equation}
+Write $c=b+2d$, $m=u_1$ and $T=v_3(W)$. Each adjacent product has an even centre $x_i=a_i+1$ and takes the form
+\begin{equation}\label{pair}
+ w_i=a_i a_{i+1}=x_i^2-1=D_i y_i^2\,,\qquad 1\le i<d\,.
+\end{equation}
+The positive integers $D_i$ need not be squarefree. Taking them squarefree gives the canonical representatives of the square classes. For $D>0$ and $u^2-Dv^2=1$, define
+\begin{equation}\label{coords}
+ (u+v\sqrt D)^n=X_n+Y_n\sqrt D\,.
+\end{equation}
+We work with the integer coordinates given by multiplication in the basis $1,\sqrt D$.
+
+\textbf{Theorem 1.} Let $L$ be a positive integer with $m\le3^L$. In every representation \eqref{eq} there exists a single $i<d$, $i\ge1$, with the following property. For every expansion $x_i=X_n$ as in \eqref{coords}, with $u>1$, and every odd prime power $p^k\mid W$,
+\begin{equation}\label{main}
+ nd\le6L(34+2d)\,,\qquad 3^{k(p-1)}\le u^{6(34+2d)}\,.
+\end{equation}
+In particular $n\le114L$. When $d=2$ this holds for the centre $c-1$.
+
+\textbf{Theorem 2.} For each $M$ there exists $B_M$ such that if \eqref{eq} holds and $W>B_M$, some adjacent product $w_i$ has an odd prime divisor $p>M$ with $v_p(w_i)$ odd. For $d=2$ this is an assertion about $W$ itself. No bound is assumed on the primes occurring to even order.
+
+\textbf{Theorem 3.} If $d=2$, $W=Dy^2$ and $s_0^2-Dt^2=1$ with $s_0,t>0$, then $\gcd(s_0,p!!)=1$ for every odd prime $p\mid W$. Section 5 gives a local version for longer blocks.
+
+These are necessary conditions. The results hold in particular when $13!!\mid W$. They do not establish the nonexistence of representations in that branch. The proofs in Lean 4 use no list of candidate blocks or prime assignments.
+
+\newpage
+\head{1. A pair carrying a large prime power}
+For each odd $u\ge3$ write $V(u)=v_3(u!!)$. The odd multiples of $3$ already give $u\le6V(u)+1$. The $(u-1)/2$ nonunit factors of $u!!$ are at most $u$, so
+\begin{equation}\label{height}
+ W\le m^{3T}\,,\qquad W\le(6T+1)^{3T}\le2^{9T^2}\,.
+\end{equation}
+The final step uses $6T+1\le2^{3T}$ by induction. In particular $T>0$.
+
+The prime multiplicity theorem proved in the companion note \emph{Prime multiplicities in products of odd double factorials}, Section 2, gives
+\begin{equation}\label{transfer}
+ p^k\mid W\quad\Longrightarrow\quad(p!!)^k\mid W\quad\Longrightarrow\quad k(p-1)\le6T\,.
+\end{equation}
+Indeed, the first implication follows by summing $v_p(u!!)v_q(p!!)\le v_q(u!!)$ over the residual factors for every odd prime $q$. For the second, use $T\ge kV(p)$.
+
+Put $f=\fl{(d-1)/2}$. Choose a term $a_j$ with maximal $3$-adic order. For $r\ne j$, $v_3(a_r)$ is at most $v_3(a_r-a_j)=v_3(r-j)$. Therefore
+\begin{equation}
+ T-v_3(a_j)\le v_3((j-1)!(d-j)!)\le v_3((d-1)!)\le f\,.
+\end{equation}
+For the middle inequality use the binomial coefficient. The last follows by removing multiples of $3$ recursively from the factorial. Choose a neighbouring term on either side available, and let $i$ index the resulting pair. We have
+\begin{equation}\label{carrier}
+ 3^{\max(0,T-f)}\mid w_i\,.
+\end{equation}
+This choice is made before specifying the prime $p$ in \eqref{main}. In Lean, \texttt{Uniform.adjacent} uses the overlapping interval identity of \texttt{OddSlots.lean} to obtain \eqref{carrier}.
+
+We also need a lower bound on the product in terms of its endpoint. Reflect the list of terms about its midpoint. Every reflected pair has the same sum and its product is minimal at the two ends. Hence
+\begin{equation}\label{reflect}
+ c^d\le ((b+2)c)^d\le W^2\,.
+\end{equation}
+This argument also counts the central term twice if the length is odd.
+
+\newpage
+\head{2. Prime powers in a Pell sequence}
+Fix $D>0$ and a positive solution $u^2-Dv^2=1$. Multiplication of coordinates gives $X_n\ge u^n$, $X_n^2-DY_n^2=1$, and, for some nonnegative integers $R_n,S_n$ and $n\ge1$,
+\begin{align}
+ X_n= {}&u^n+Dv^2R_n\,,\\
+ Y_n= {}&v(nu^{n-1}+Dv^2S_n)\,.
+\end{align}
+In particular $Y_n\mid Y_{nr}$ for positive $r$, by taking the $r$th power with base $(X_n,Y_n)$.
+
+\textbf{Lifting lemma.} If a prime $q$ divides $Dv^2$, then
+\begin{equation}\label{lift}
+ v_q(Y_n)\le v_q(nY_q)\,.
+\end{equation}
+If $q^2\mid Dv^2$, the exact formula is $v_q(Y_n)=v_q(nv)$.
+
+\textit{Proof.} Since $q\nmid u$, the exact formula for $q\nmid n$ follows from the expansion of $Y_n$. Suppose $q^2\mid Dv^2$ and $q\mid n$. We have $Y_q=qvr$ with $q\nmid r$, and $q\nmid X_q$. Replace the base by $(X_q,Y_q)$ and the exponent by $n/q$. The square divisibility condition persists. Strong induction proves the formula. If we assume only $q\mid Dv^2$, then $q\mid Y_q$ still holds. Apply the exact formula to the base $(X_q,Y_q)$ and use $Y_n\mid Y_{qn}$. This proves \eqref{lift}. $\square$
+
+\textbf{The even centre.} If $X_n$ is even then $n$ is odd, since $X_{2r}=2X_r^2-1$. For odd $n$, $u\mid X_n$ by the coordinate recurrence. If $3\mid X_n^2-1$, then $3\nmid u$ and hence $3\mid u^2-1=Dv^2$. Applying \eqref{lift} at $3$ gives
+\begin{equation}\label{lift3}
+ 3^{v_3(X_n^2-1)}\le D(nY_3)^2\le n^2 X_3^2\le16u^6n^2\,.
+\end{equation}
+Here $X_3=4u^3-3u$. When $3\nmid X_n^2-1$, the outer inequality is immediate. The first lifting step cannot in general be omitted. For example $D=15$, $u=4$, $v=1$ give $Y_3=63$.
+
+\textbf{Generation.} If the Pell equation has a positive solution, take one $(u,v)$ with least $v$. For any positive solution $(x,y)$, $y\ge v$. Set
+\begin{equation}
+ a=ux-Dvy\,,\qquad b'=uy-vx\,.
+\end{equation}
+The norm identities give $a>0$, $b'\ge0$. Indeed $(uy)^2-(vx)^2=y^2-v^2$. The new pair has norm one and $y=va+ub'$, so $b'<y$. Iteration ends at $(1,0)$, proving that $(x,y)=(X_n,Y_n)$ for some $n\ge1$.
+
+\newpage
+\head{3. Comparing the index with the largest residual factor}
+Take the pair of \eqref{carrier}, write $x=x_i$ and fix an expansion $x=X_n$. Equations \eqref{height} and \eqref{lift3} imply
+\begin{align}
+ 2^n\le u^n\le x\le W &\le 2^{9T^2}\,,\\
+ 3^{\max(0,T-f)} &\le 16u^6 n^2\le1296u^6T^4\,.\label{mainest}
+\end{align}
+For $T\ge24$ we have $T^8\le3^T$. This follows by induction from $24^8\le3^{24}$ and $25^8\le3\cdot24^8$. Squaring \eqref{mainest} and cancelling $3^T$ yields
+\begin{equation}\label{heightest}
+ 3^T\le1296^2u^{12}3^{2f}\,.
+\end{equation}
+Since $1296^2\le2^{22}$ and $2f\le d$, this gives $3^T\le u^{34+2d}$. For $T<24$ the same conclusion follows from $3^{23}\le2^{38}$ and $d\ge2$.
+
+\textit{Proof of Theorem 1.} Raise this last bound to the power $nd$. By \eqref{height} and \eqref{reflect},
+\begin{equation}
+ 3^{Tnd}\le(u^{nd})^{34+2d}\le(W^2)^{34+2d}\le3^{6LT(34+2d)}\,.
+\end{equation}
+Cancel $T>0$ and use $34+2d\le19d$. The prime-power inequality in \eqref{main} follows by raising $3^T\le u^{34+2d}$ to the sixth power and using \eqref{transfer}. $\square$
+
+\textbf{A fixed square class.} Suppose $w_i=Dy^2$ for the chosen pair and that $s_0^2-Dt^2=1$ for some $s_0,t>0$ with $s_0\le3^h$. Section 2 gives an expansion of $x_i$ with $u\le s_0$. Since $1296\le3^7$, inequality \eqref{heightest} implies
+\begin{equation}\label{fixed}
+ T\le12h+2f+14\,.
+\end{equation}
+The bound includes $T<24$ since $h\ge1$. For $d=2$ the pair is unique, $f=0$, and \eqref{height} gives the explicit implication
+\begin{equation}\label{fixedpair}
+ W=Dy^2\,,\quad s_0^2-Dt^2=1\,,\quad 1<s_0\le3^h\quad\Longrightarrow\quad W\le(6H+1)^{3H}\,,\quad H=12h+14\,.
+\end{equation}
+No search below this bound is used.
+
+\newpage
+\head{4. Odd multiplicities cannot stay on a fixed set of primes}
+\textbf{Spacing.} Two distinct positive solutions $(u,v)$ and $(x,y)$ of the same Pell equation with $u<x$ satisfy $x\ge2u$. Indeed $v<y$. The descent of Section 2 does not require minimality for this comparison. Its second coordinate $b'$ is now positive, hence $a^2=1+D(b')^2>1$ and $x=ua+Dvb'\ge2u$.
+
+Suppose that for every $i<d$ we can take $D_i\le K$ in \eqref{pair}. We claim
+\begin{equation}\label{count}
+ d\le2K+1\,.
+\end{equation}
+Otherwise the final $K+1$ centres $x_{d-K-1},\ldots,x_{d-1}$ lie in an interval whose largest element is strictly less than twice the smallest. By spacing they need distinct positive $D_i$, contrary to $D_i\le K$.
+
+For the positive $D\le K$ admitting a positive solution, choose a common integer $h$ such that each has a solution with first coordinate at most $3^h$. Such an $h$ exists by induction on $K$. No solution needs to be computed. By \eqref{fixed}, \eqref{count} and \eqref{height},
+\begin{equation}
+ T\le H_K=12h+2K+14\,,\qquad W\le(6H_K+1)^{3H_K}\,.
+\end{equation}
+
+\textit{Proof of Theorem 2.} Assume that no prime greater than $M$ occurs to odd order in any $w_i$. Divide out square factors to write $w_i=D_i y_i^2$ with $D_i$ squarefree. Every prime dividing $D_i$ is odd and at most $M$. Hence $D_i\mid(2M+1)!!$, and we may take $K=(2M+1)!!$ in the preceding argument. This proves the assertion by contraposition. $\square$
+
+In particular a family of representations with unbounded $W$ cannot be generated simply by multiplying a fixed pair product by arbitrary squares. The statement for longer blocks concerns the individual adjacent products. For a long block the prime found in one adjacent product can also occur elsewhere in the block.
+
+\textbf{Quantifiers.} The bound $B_M$ depends on $M$. The proof of Theorem 2 is existential. In contrast, \eqref{fixedpair} gives a numerical bound from any specified positive Pell solution in the same square class. Neither result assumes a bound on the multiplicities of the residual indices.
+
+\newpage
+\head{5. A coprimality obstruction at every odd prime}
+\textit{Proof of Theorem 3.} More generally let $x$ be even, $w=x^2-1=Dy^2$ and $s_0^2-Dt^2=1$ with $y,t>0$. Write $(x,y)=(X_n,Y_n)$ and $(s_0,t)=(X_j,Y_j)$ using the same least positive solution as base. The index $n$ is odd. Raising $(s_0,t)$ to the $n$th power therefore gives a first coordinate divisible by $s_0$. On the other hand this coordinate equals that of the $j$th power of $(x,y)$. By the expansion in Section 2,
+\begin{equation}
+ s_0\mid X_{jn}\,,\qquad X_{jn}\equiv x^j\pmod w\,.
+\end{equation}
+Since $x$ is coprime to $w$, we obtain $\gcd(s_0,w)=1$. At $d=2$, $w=W$, so \eqref{transfer} gives $\gcd(s_0,p!!)=1$ for every odd prime $p\mid W$. $\square$
+
+\textbf{Longer blocks.} For any odd prime $p\mid W$ and any odd prime $q\le p$, \eqref{transfer} implies that $q$ divides a block term. Take a neighbouring term to form an adjacent pair. Every positive Pell solution in the square class of this pair has first coordinate coprime to $q$. This location can depend on $q$.
+
+\textbf{Lean verification.} The files use Lean 4.34.1 and the core library. The main declarations below are in the namespace \texttt{DoubleFactorial.Odd}. The project root accepts \texttt{lake build OddCompanion} followed by \texttt{lake env leanchecker --fresh -v OddCompanion}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & Declaration\\
+\midrule
+\texttt{OddUnits.lean} & \texttt{Units.lift}, \texttt{Units.liftOnce}\\
+\texttt{OddDescent.lean} & \texttt{Units.generate}, \texttt{Units.valuationBound}\\
+\texttt{OddMass.lean} & \texttt{Mass.contribution}, \texttt{Mass.height}\\
+\texttt{OddUniform.lean} & \texttt{Uniform.commonPair}, \texttt{Uniform.pairBound}\\
+\texttt{OddClasses.lean} & \texttt{Uniform.spacing}, \texttt{Uniform.boundedClasses}\\
+\texttt{OddEscape.lean} & \texttt{Uniform.largeOddOrder}, \texttt{Uniform.largePair}\\
+\texttt{OddIndex.lean} & \texttt{Uniform.sharedRestriction}, \texttt{Uniform.indexBound}\\
+\texttt{OddCompanion.lean} & \texttt{Uniform.pairCompanion}, \texttt{Uniform.localObstruction}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Remaining problem.} A centre can itself be the least positive solution of its Pell equation. Then $n=1$ is compatible with the index bound. Also the square classes in Theorem 2 may vary with $W$. The argument gives no contradiction in general when $13!!\mid W$ and new primes occur to odd order.
+
+\end{document}

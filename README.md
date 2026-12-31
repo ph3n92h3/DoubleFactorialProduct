@@ -16,11 +16,23 @@ For odd indices write $c!!=b!!W$, with $b$ the largest index on the right and $W
 
 **The unrestricted classification remains open in this proof.** [`Odd.remainingThirteen`](OddThirteen.lean) gives the exact remaining implication. A further non-recurrence solution must have $13!!\mid W$. For a pair both terms must have at least two distinct prime divisors and $W$ must lie outside the square class of 1155. For longer blocks every prime-power term must satisfy the bound above.
 
-To check only this argument, run the following commands from this directory.
+### Uniform restrictions for arbitrary prime support
+
+[English note (PDF)](paper/uniform.pdf) · [LaTeX](paper/uniform.tex) · [Pell lifting](OddUnits.lean) · [Descent](OddDescent.lean)
+
+For $d\ge2$ let $a_i=b+2i$, $w_i=a_i a_{i+1}$ and $x_i=a_i+1$. The following theorems in `DoubleFactorial.Odd.Uniform` use no upper cutoff for the indices and no table of candidates.
+
+* [`sharedRestriction`](OddIndex.lean) chooses one adjacent pair for all odd prime powers $p^k\mid W$. If $x_i$ is the first coordinate of the $n$th power of a positive Pell solution with first coordinate $u>1$, then $nd\le6L(34+2d)$ and $3^{k(p-1)}\le u^{6(34+2d)}$, where $3^L\ge u_1$.
+* [`pairCompanion`](OddCompanion.lean) shows that for $d=2$ and $W=Dy^2$, every positive solution of $s^2-Dt^2=1$ satisfies $\gcd(s,p!!)=1$ for every odd prime $p\mid W$. [`pairBound`](OddUniform.lean) gives an explicit bound on $W$ in terms of any such $s$.
+* [`boundedClasses`](OddClasses.lean) bounds $W$ uniformly over all lengths when the squarefree parts of the adjacent products stay bounded. [`largeOddOrder`](OddEscape.lean) shows that in any unbounded family, primes occurring to odd order in adjacent products must be unbounded as well. Their even-order prime factors are unrestricted.
+
+The case $n=1$ satisfies the index inequality, and the square classes can vary with $W$. These restrictions do not exclude the entire $13!!\mid W$ branch.
+
+To check the structural arguments, including the uniform results, run the following commands from this directory.
 
 ```sh
-lake build OddThirteen
-lake env leanchecker --fresh -v OddThirteen
+lake build OddCompanion
+lake env leanchecker --fresh -v OddCompanion
 ```
 
 ## Odd products with repetitions

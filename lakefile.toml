@@ -23,7 +23,13 @@ globs = ["DirectLedger", "DirectRows.+"]
 
 [[lean_lib]]
 name = "OddClassification"
-roots = ["OddFloors", "OddDirect", "OddOrders", "OddSevenOrders", "OddSmooth", "OddSeven", "OddRank", "OddValuation", "OddStructure", "OddPair", "OddPell", "OddCharacters", "OddFour", "OddWindow", "OddThirteen", "OddClassification", "AllSolutions"]
+roots = [
+  "OddFloors", "OddDirect", "OddOrders", "OddSevenOrders", "OddSmooth", "OddSeven",
+  "OddRank", "OddValuation", "OddStructure", "OddPair", "OddPell", "OddCharacters",
+  "OddFour", "OddWindow", "OddThirteen", "OddUnits", "OddDescent", "OddMass",
+  "OddUniform", "OddClasses", "OddEscape", "OddIndex", "OddCompanion",
+  "OddClassification", "AllSolutions"
+]
 
 [[lean_lib]]
 name = "Coverage"
