@@ -65,43 +65,34 @@ For all heights, including $h<64$, we obtain
 \begin{equation}\label{rough}
  \log C\le64\log 2+2.29\sum_{p\mid BC}\log p\,.
 \end{equation}
-Partition the block into adjacent pairs and, when $d$ is odd, one triple. Use $A=2$ on a pair. For a triple $y-2,y,y+2$ take $B=(y-2)(y+2)$ and $C=y^2$. In either case the logarithm of the group product is at most $2\log C$. A prime dividing $k$ terms is counted at most $k$ times, with $k-1\le\lfloor(d-1)/p\rfloor$. Hence with $\theta(m)=\sum_{p\le m}\log p$,
+Partition the block into pairs and, for odd $d$, one triple. Use $A=2$ on each pair. For a triple $y-2,y,y+2$ take $B=(y-2)(y+2)$ and $C=y^2$, so $A=4$. The product of each group is at most $C^2$. By \eqref{rough} its fiftieth power is at most $2^{6400}R^{229}$ whenever $R$ is a positive common multiple of its prime divisors. Each prime above $d$ divides at most one term of the block. Let $P$ cover the primes up to $m$ and $Q\le4^d$ cover those up to $d$, using the binomial bound in \texttt{OddRadical}. Assign each prime above $d$ to its unique group and allow a factor $Q$ for every group. Since there are at most $d/2$ groups, this gives
 \begin{equation}\label{global}
- U\le64d\log 2+4.58\bigl(\theta(m)+\log((d-1)!)\bigr)\,.
+ W^{50}\le 2^{3200d}Q^{229d}P^{229}\le 2^{3200d+458d^2}P^{229}\,.
 \end{equation}
 
 \newpage
 \head{3. Bounding the largest remaining factor and the length}
-Set $L=\log m$. Integrating between successive odd integers, and counting odd multiples of powers of $3$, gives
-\begin{align}
- 0\le {}&\log u!!-(u\log u-u+1)/2\le\log u\,,\\
- V_3(u)= {}&\sum_{j\ge1}\left\lfloor\frac{u/3^j+1}{2}\right\rfloor>u/4-1-\log_3 u\,.
-\end{align}
-For $m\ge1000$ these imply
+\textbf{An elementary prime product bound.} For each $k\ge1$ the quotient
+\begin{equation}
+ R(k)=\frac{(30k)!\,k!}{(15k)!(10k)!(6k)!}
+\end{equation}
+is an integer divisible by every prime in $(5k,30k]$. Indeed the contribution at a prime power $p^j$ in Legendre's formula is $v+\fl{v/30}-\fl{v/2}-\fl{v/3}-\fl{v/5}$ with $v=\fl{30k/p^j}$. This is periodic modulo $30$, nonnegative, and equal to one for $1\le v\le5$. To bound $R(k+1)/R(k)$, scale all factors to the form $30k+i$. The sorted multiset of the positive multiples of $2,3,5$ up to $30$, keeping repetitions, dominates the sorted list $1,\ldots,30,30$ term by term. Thus the ratio is at most $2^{15}3^{10}5^6/30\le2^{40}$.
+
+Induction gives a common multiple of the primes up to $30k$ at most $2^{\fl{(193k+1400)/4}}$. Multiply $R(k)$ by a cover up to $5k$, using $4^{5k}$ for $k\le193$ and the induction hypothesis at $\lceil k/6\rceil$ otherwise. Taking $k=\lceil m/30\rceil$ gives $P\le2^{\fl{(193m+47600)/120}}$. In particular $P\le2^{1.613m}$ for $m\ge100000$. See \texttt{PrimeQuotient}, \texttt{PrimeRatio} and \texttt{PrimeSharp}.
+
+\textbf{Large indices.} Write $t=\log_2 c$, $l=\fl{t}$, $L=\fl{\log_2 m}+1$ and $T=T_3$. For $m\ge65536$, Section 4 of \emph{Pell powers and the size of the squarefree part} gives
 \begin{equation}\label{ratio}
- \log u!!\le 2(L-\log 2)V_3(u)\qquad(3\le u\le m)\,.
+ 12d\le m\le6T+1\,,\qquad W^2 2^T\le m^{4T}\,.
 \end{equation}
-Indeed for $u\ge1000$ one can replace $m$ by $u$. The required margin follows from $0.15u>2(\log u)^2+3\log u+1$, true at $1000$ and preserved by differentiation. Below $1000$, Section 4's integer sums give $\log_2 u!!\le17.5V_3(u)$ and $17.5<2\log_2 500$.
+From \eqref{slot} and $3^2>2^3$ we get $6T<4(l+1)+3d$, whence $T\le l-2$ in this range. Since $c<2x$, we have $2^{Td}\le2^{(l-2)d}\le W$, giving $d\le2L$. For $m\ge100000$ this implies $80d^2\le m$ and $2500d\le m$. For the first inequality use $d\le34$ at $L=17$ and $320L^2\le2^{L-1}$ for $L\ge18$. The second follows directly for $d\le32$ and from the first otherwise.
 
-Suppose $m\ge100000$. Summing \eqref{ratio} yields $d\log x\le U\le2(L-\log 2)T_3$. By \eqref{slot} and $c<2x$,
+The integer sums in Section 4 give $(99999!!)^{256}\ge2^{1938\cdot99999}$. Multiplication by the next odd term preserves the inequality since $100001>2^{16}$. If $m\ge100000$, \eqref{global} now implies
 \begin{equation}
- d\le\frac{2(L-\log 2)}{\log 3}\frac{\log x+\log 2}{\log x-L+\log 2}<3L^2\,,
+ \frac{50\cdot1938}{256}\le\frac{50\log_2 W}{m}\le\frac{3200}{2500}+\frac{458}{80}+229\cdot1.613<377\,,
 \end{equation}
-since the fraction decreases for $\log x\ge L$. If $d\ge3L$, substituting $\log c<U/d+\log 2$ into \eqref{slot} gives
-\begin{equation}
- U\le\frac{2U}{3\log3}+2L+3L^3<U\,.
-\end{equation}
-The last comparison uses $U\ge m(L-1)/2$ and the decrease of $L^3e^{-L}$ for $L>3$. Thus $d<3L$. Applying Dusart's bound $\theta(m)\le(1+3.965/L^2)m$ \cite[Theorem 5.2]{D} in \eqref{global} now gives
-\begin{equation}
- 5.25<\frac{L-1}{2}\le\frac Um\le4.58\left(1+\frac{3.965}{L^2}\right)+\frac{192L\log2+13.74L\log(3L)}m<4.75\,.
-\end{equation}
-The upper bound decreases from $m=100000$. This proves $m<100000$.
+a contradiction. This is \texttt{indexOfDistance}.
 
-For $t=\log_2 c\ge16$ we next show $d\le64$. Integer sums give $\log_2 u!!\le R V_3(u)$ with $R=34$ for $u<100000$ and $R=21$ for $u\le3001$. Consequently
-\begin{equation}
- d(t-1)<R(t/\log_2 3+d/2)\,.
-\end{equation}
-For $t\ge64$ this gives $d<31$. When $16\le t<64$ and $m\ge1000$, \eqref{ratio} and $dL<U$ give $d<34t/\log_2 3<1374$. Hence $T_3<731<V_3(3001)=751$. Thus $m<3001$ throughout this range, and $R=21$ gives $d<48$.
+\textbf{Length.} Suppose $m<100000$ and $l\ge16$. The sums below give $\log_2 W\le RT$ for $m$ below $2500,16384,32768,65536,100000$ with respective $R=20,25.5,27.5,29.5,31$. Always $(l-2)d\le RT$. If $l\ge64$, substituting $R=31$ into $6T<4(l+1)+3d$ gives $d\le64$. Otherwise $6T<256+3d$. If $m\ge16384$, put $s=\fl{\log_2 m}$. Then $sd\le RT$, so $(6s-3R)T<256s$, impossible for $s=14,15,16$ since $T\ge4095$. If $2500\le m<16384$, use $s=14\le l-2$ and $R=25.5$, contradicting $T\ge625$. Finally $R=20$ gives $(6l-72)d<80(l+1)$, so again $d\le64$.
 
 \newpage
 \head{4. Integer bounds for each interval}
@@ -109,9 +100,9 @@ All remaining tests use integers. For odd $u\ge3$ let $\lambda(u)$ be the bit le
 \begin{equation}
  S_i=\sum_{j=1}^i\lambda(2j+1)\,,\qquad S_i-i<256\log_2((2i+1)!!)<S_i\qquad(i\ge1)\,.
 \end{equation}
-Write $X_i=V_3(2i+1)$, $Y_i=V_5(2i+1)$ and $Z_{p,i}=V_p(2i+1)$. The three finite comparisons in Section 3 check $S_i\le256 R X_i$ up to $i=499,49999,1500$, respectively, for $R=17.5,34,21$.
+Write $X_i=V_3(2i+1)$, $Y_i=V_5(2i+1)$ and $Z_{p,i}=V_p(2i+1)$. The five slope comparisons in Section 3 check $S_i\le256 R X_i$ through $i=1249,8191,16383,32767,49999$.
 
-Take $\ell\le t<H$, $d_0\le d\le D$, with integer endpoints and either $D=2$ or $d_0\ge3$. To obtain a lower bound on $m$, test each $v=2i+1<100000$ as its possible value. When $D=2$ use \eqref{height} for $B=c-2$, $C=c$. Since $v!!\mid W=BC$, the order at $p\le v$ is at least $\lfloor(v/p+1)/2\rfloor$. Form
+Take $\ell\le t<H$, $d_0\le d\le D$, with integer endpoints and either $D=2$ or $d_0\ge3$. To obtain a lower bound on $m$, consider the following function of $v<100000$. When $D=2$ use \eqref{height} for $B=c-2$, $C=c$. Since $v!!\mid W=BC$, the order at $p\le v$ is at least $\lfloor(v/p+1)/2\rfloor$. Form
 \begin{equation}
  P(v)=\sum_{3\le p\le v} E_p\bigl(\lfloor(v/p+1)/2\rfloor\bigr)\lambda(p)\,,
 \end{equation}
@@ -120,6 +111,12 @@ summing over primes. When $d_0\ge3$ use the last triple with $C=(c-2)^2$ and rep
  K(v)= {}&\max\{64,\min(161,G(917711)),G(840075)\}\,,\\
  G(f)= {}&\left\lfloor\frac{256(2f+41860)+P(v)}{256\cdot39022}\right\rfloor\,.
 \end{align}
+The kernel verifies these comparisons on intervals. Write $\Theta(v)=\sum_{7\le p\le v}\lambda(p)$ over primes. At consecutive thresholds $k$ in the coefficient table, let $w_k$ denote the drop in price at $k$. For $7\le a\le v\le b$ the pair price is bounded above by
+\begin{equation}
+ 89192\bigl(1001+\Theta(b)\bigr)-\sum_{k>1}w_k\Theta\bigl(\fl{a/(2k-1)}\bigr)\,,
+\end{equation}
+where $1001=\lambda(3)+\lambda(5)$ and the sum ranges over the displayed thresholds. Indeed $p(2k-1)\le a$ ensures an order of at least $k$. For triples omit the subtraction. The proofs in \texttt{PriceCore} and \texttt{JuPrice} telescope the changes in this expression. For each odd integer above five the weight check provides either a proper divisor or the directed power inequality. This verifies all endpoints in $200$ pair intervals and $174$ triple intervals.
+
 Keep the least $r$ with $K(2r+1)\ge\ell$ for pairs or $\ge2\ell-2$ for triples. If none exists the interval is empty. The global upper endpoints for $t$ are $313146$ and $164402$, respectively. Since $\log_2 m!!<DH$, we may bound $m\le2n+1$ by rounding the largest $i$ with $S_i-i<256DH$ upwards, capped at $49999$.
 
 Let $F_0=256d_0(\ell-1)<256\log_2 W$, and $\sigma=\max_{1\le i\le n}\lceil S_i/X_i\rceil$. Summing over the factors and using \eqref{slot} yields
@@ -198,13 +195,101 @@ The first congruence gives $y\equiv2\pmod5$. Since $5^{25}\equiv1$ modulo $101$,
 \head{9. Formal verification boundary}
 The file \texttt{OddClassification.lean} combines these propositions with two independently verified families of exclusions. The first family consists of $3079$ instances of \eqref{gap}. The second consists of $1735$ direct tests, using further subdivisions in $T_5$ to shorten the enumeration. The kernel checks each residue extension, the entire progression within its stated bounds and a divisibility obstruction at every surviving endpoint.
 
-Two inputs to the general Lean theorem remain open. The proposition \texttt{AnalyticEstimate} supplies the bounds on $d,m,t$ and the lower bounds on $m$ at the listed heights. The proposition \texttt{TableCoverage} asserts that the size and prime-power conditions in Sections 4 and 5 put every remaining product into a verified row. This last implication is checked externally by integer computations and the construction of the rows. Neither input is installed as an axiom. The separate note \emph{Prime multiplicities in products of odd double factorials} proves the larger range $m\le9$ and the case of a pair containing a prime power in Lean without a search. See \texttt{classifyNine} and \texttt{classifyPrimePowerPair}.
+The kernel now proves \texttt{TableCoverage}. The file \texttt{CoverSound.lean} proves the implications used at each subdivision and \texttt{FullCoverage.lean} joins all $1412$ intervals, with no hypothesis on the coverage of the rows. In \texttt{HeightLength.lean}, $m<100000$ and $c\ge65536$ imply $d\le64$ without any spectral input. The Lean proof of \texttt{Ju.analyticOfRows} derives $m<100000$ and all the endpoint bounds of Section 4 from the two evaluated inequalities in \texttt{Ju.SpectralRows} and the verified numerical columns. The separate check against the published data yields \texttt{publishedClassification} conditional on these inequalities for rows $199,200$. The local and spectral arguments establishing them in \cite[Sections 2--7]{J} have not been formalized here. Theorem \texttt{classificationIffEstimate} shows that for represented blocks the full statement \texttt{AnalyticEstimate} is equivalent to the unrestricted odd classification. No assumption about a spectral estimate is installed as a Lean axiom.
+
+Without height estimates the separate structural proof gives the classification when $13\nmid W$. The note \emph{Pell powers and the size of the squarefree part} treats arbitrary prime support, with a necessary condition valid at every Pell index. Sections 10--12 give unconditional bounds and a multiplicity restriction using the verified distance-two estimate.
+\newpage
+\head{10. A weaker bound from the distance-two estimate}
+The following alternative uses only the estimate for pairs at distance two in \cite{X}. It explains why the height step in Section 2 requires a separate proof. Write $R$ for any positive common multiple of the primes dividing an odd pair product $Z=a(a+2)$. The estimate \texttt{Hickerson.PairEstimate} and its local cost bound give
+\begin{equation}
+ \frac{69}{1000}\log Z<\frac{736}{1000}\log R+6\,,\qquad Z\le2^{128}R^{11}\,.
+\end{equation}
+Here $\log 2>0.693$. The proof in \texttt{GainAdapter.lean} uses the maximum local cost. This loses the savings from higher valuations.
+
+Choose positive multiples $P\le4^m$ and $Q\le4^d$ of all primes up to $m$ and $d$, respectively. Starting at the upper endpoint, remove two terms with product $Z$ and put $g=\gcd(P,Z)$. All prime factors of $Z$ divide $Qg$. Each prime greater than $d$ occurs in at most one position, so the large primes needed by the remaining block still divide $P/g$. Write $A=2^{128}Q^{11}$. The removed product is at most $Ag^{11}$, hence at most $A^2g^{22}$. If there is a single term left over, bound it by the product just removed. Induction down to two or three terms gives
+\begin{equation}
+ W\le A^dP^{22}\le2^{128d+22d^2+44m}\,.
+\end{equation}
+For $d=2$ a single application with $R=P$ already gives $W\le2^{128+22m}$.
+
+Suppose $m\ge16\cdot3^{64}$. By the length estimate in \texttt{OddShort.lean}, $d\le8\ell$ for $\ell=\lfloor\log_2 m\rfloor+1$. For $\ell\ge25$ we have $2048\ell^2\le2^{\ell-1}$ by induction, so $128d+22d^2<m$. On the other hand the largest $k=\lceil15m/32\rceil$ factors in $m!!$ are at least $3^{64}$, and
+\begin{equation}
+ W\ge m!!\ge3^{64k}\ge2^{96k}\ge2^{45m}\,.
+\end{equation}
+This is a contradiction. For a pair, if $m\ge16\cdot3^{32}$, the same argument gives $W\ge2^{48k}>2^{128+22m}$. The proofs in \texttt{OddCoarse} use the inequality derived in \texttt{PairBridge} from the cyclic height and local estimates. Neither bound supplies the height-dependent lower limits on $m$ needed in Section 4. The numerical audits in Ju's repository cover the tabulated coefficients. The spectral and local inequalities justifying the two rows of \eqref{height} remain outside the verified deduction. The later Lean development of \cite{J} takes its spectral comparisons as explicit hypotheses, including the degree-$30$ comparison. Its \href{https://github.com/fbhou/abc-five-halves/blob/main/lean/SPECTRAL.md}{spectral interface} does not by itself discharge the two rows used here.
+\newpage
+\head{11. Fivefold divisibility for pairs}
+For $d=2$ the verified weighted distance-two inequality of \cite{X} reads
+\begin{equation}
+ 69\log W<6000+\sum_{p\mid W}e(v_p(W))\log p\,.
+\end{equation}
+We prove that some prime divisor of $W$ has order at most four. In particular $(m!!)^5\nmid W$, since every prime of $W$ divides $m!!$. This proof uses neither the tables of Section 9 nor the two rows of Section 2.
+
+Suppose all orders are at least five. Then $e(k)\le270\le54k$ for each order $k$, so $\log W<400$ and $W<2^{578}$. For any odd prime $p$, the valuation comparison of \texttt{OddStructure} gives $(p!!)^5\mid W$ whenever $p\mid W$. Hence $m<53$, since $(53!!)^5>2^{578}$. The theorem \texttt{necessaryThirteen} gives $m\ge13$, as the exception $W=675$ has $v_3(W)=3$.
+
+Let $R$ be the product of the odd primes up to the upper end of a range for $m$. If $R\le2^L$, then $69\log W<6000+270L\log2$. Using $0.693<\log2<0.694$, we obtain $W<2^{2H-1}$, hence $c<2^H$, whenever
+\begin{equation}
+ 6000000+270\cdot694L\le69\cdot693(2H-1)\,.
+\end{equation}
+The following choices suffice. In each row $p$ is the left endpoint, so $(p!!)^5\mid W$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & $R$ & $L$ & $H$ & multiplier $a$ in \eqref{gap}\\
+\midrule
+$13$--$15$ & $15015$ & 14 & 91 & $45,223,7$\\
+$17$--$21$ & $4849845$ & 23 & 109 & $18813$\\
+$23$--$27$ & $111546435$ & 27 & 145 & $180961551717$\\
+$29$--$51$ & $307444891294245705$ & 59 & 179 & $36967542676453343678941$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the exact prime powers of $(p!!)^5$ as moduli, with the power of $3$ first. In the last three rows direct substitution gives \eqref{gap} with $D=2$. In the first row every odd $u\le15$ satisfies $u!!\le2^{7v_3(u!!)}$, so $W\le2^{7v_3(W)}$. If $c\ge2^{73}$, then $W\ge(2^{73}-2)2^{73}>2^{140}$ and $v_3(W)\ge21$. Likewise $c\ge2^{85}$ forces $v_3(W)\ge25$. Thus we may use $(H,v,a)=(73,15,45),(85,21,223),(91,25,7)$ successively, with $q_0=3^v$. All six applications of \eqref{gap} are checked in \texttt{OddFiveGap}. They cover all endpoints simultaneously. The deductions in \texttt{OddDeep} and \texttt{DeepAdapter} require only the weighted inequality above.
+
+\head{12. Fivefold divisibility at every length}
+\textbf{Theorem.} In every represented block with $d\ge2$ some prime divisor of $W$ occurs to order at most four. More precisely, if $p^5\mid W$ for a prime $p$, there is a prime $q>p$ with $1\le v_q(W)\le4$. Indeed $(p!!)^5\mid W$ forces order at least five at all smaller odd primes. In particular $(m!!)^5\nmid W$.
+
+It remains to consider $d\ge3$. Assume every order in $W$ is at least five and let $Z=(c-2)c$. A prime $p\ge d$ divides at most one term, so only primes below $d$ can have order between one and four in $Z$. Let $S$ and $R$ be the products of the odd primes below $d$ and at most $m$, respectively. Charging the low orders at most $736$ and the higher orders at most $\min(270,54k)$ at order $k$, we obtain
+\begin{align}
+ 15\log Z &<6000+682\log S\,,\\
+ 69\log Z &<6000+270\log R+466\log S\,.
+\end{align}
+For $S\le2^K$ the first gives $c<2^{290+23K}$. For $R\le2^L$ the second gives $c<2^H$ if $6000000+694(270L+466K)\le69\cdot693(2H-1)$.
+
+\newpage
+\textbf{Length reduction.} Put $T=v_3(W)$ and $t=\fl{\log_2 c}$. From the first layer of the valuation and the largest power of three in a block we have $m\le6T+1$ and $6T<4(t+1)+3d$. Taking $K=2d$ excludes $m\ge65536$, since then $d\le8\ell$ and $m\ge2000(\ell+1)$ for $\ell=\fl{\log_2 m}+1$. By Bertrand's postulate a prime $q$ lies between $\max(m,d)/2$ and $\max(m,d)$. If $q>m$, then $q\le d$, so the block meets every residue modulo $q$ and $q\mid W$, a contradiction. Thus $q\le m$ and $q^5\mid W$. The loss in $(d-1)!$ is at most one, so $q^4\le c$. Using $13$ when $d\le26$ gives $t\ge\max(14,4(\ell-2))$.
+
+If $u!!\le2^{a v_3(u!!)}$ for odd $u\le m$, then
+\begin{equation}\label{five-length}
+ 6(t-2)d\le6aT<a\bigl(4(t+1)+3d\bigr)\,.
+\end{equation}
+The first three valuation layers suffice for $a\ge18$ and $5a\ge11\ell$. Taking $a=36,22,18$ for $m\ge1024$, $64\le m<1024$, $m<64$ gives $d\le60$. Lean checks the smaller weights $12,9,8,7$ directly for single indices up to $125,51,21,15$, respectively.
+
+\textbf{Simultaneous congruences.} The rows below give a lower bound $T_0$ for $T$, an upper bound $D$ for $d$ and the range $c<2^H$ covered by an identity. Each group starts with $(p!!)^5\mid W$ at its left endpoint $p$. Use \eqref{five-length} to bound $d$, then use the estimates for $Z$ to obtain the final ceiling in each group. Within a group each successive row assumes $t$ at least the preceding $H$, raising $T_0$ by $(t-2)d\le aT$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$m$ & $a$ & $T_0$ & $D$ & $K$ & $L$ & $H$ & largest prime used\\
+\midrule
+$127$--$65535$ &36&155&27&27&---&911&29\\
+$53$--$125$ &12&65&10&7&154&389&43\\
+$29$--$51$ &9&40&8&7&59&203&29\\
+$23$--$27$ &9&25&8&7&27&140&23\\
+$17$--$21$ &8&20&7&4&23&96&17\\
+ &8&36&7&4&23&122&17\\
+$13$--$15$ &7&15&7&4&14&60&13\\
+ &7&25&5&2&14&80&13\\
+ &7&34&5&2&14&98&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $3^{T_0}$ and the prime powers of $(p!!)^5$ up to the indicated prime, deducting the valuations of $(D-1)!$. The nine identities in \texttt{OddFiveRelations} verify \eqref{gap} with these moduli. The theorem \texttt{absoluteNotDeep} in \texttt{PairBridge} joins this argument to Section 11 and the verified weighted estimate. The finite checks concern single-factor weights and congruence identities. They require no search over endpoints or lists of factors.
+
 \begingroup\small
 \begin{thebibliography}{B}
 \setlength{\itemsep}{0pt}
 \bibitem[X]{X} C. Xiao, \emph{Hickerson's conjecture on products of factorials}, revised manuscript, \href{https://github.com/xiaocf0610/hickerson-lean/blob/main/paper/revised/hickerson.tex}{hickerson-lean}, Sections 1--3.
 \bibitem[B]{B} R. Banthia, \emph{Factorials that are products of factorials}, \texttt{power-factorials}, \texttt{classification.tex}, Sections 1--3.
-\bibitem[D]{D} P. Dusart, \emph{Estimates of some functions over primes without R.H.}, \href{https://arxiv.org/abs/1002.0442}{arXiv:1002.0442}, Theorem 5.2.
 \bibitem[J]{J} Q. Ju, \emph{The inequality $c<\operatorname{rad}(abc)^{5/2}$ for all $abc$-triples}, \href{https://hexagonmath.org/pdf/2612.05363v1}{Hexagon 2612.05363v1}, preprint. Numerical data in \href{https://github.com/fbhou/abc-five-halves/blob/main/source/level.inc}{\texttt{level.inc}}.
 \end{thebibliography}
 \endgroup

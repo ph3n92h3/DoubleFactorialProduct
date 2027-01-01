@@ -96,7 +96,14 @@ theorem slot {b d D q : Nat} (hd : 1 ≤ d) (bound : d ≤ D)
     rw [Nat.mul_comm (p^(k+1))]
     exact Nat.mul_dvd_mul (Nat.dvd_refl _) (strip hp h no)
 
+theorem requiredBound {b d q : Nat} (hd : 1 ≤ d) (req : Required (block b d) d q) :
+    q ≤ b+2*d := by
+  obtain ⟨r,hr,div⟩ := slot hd (Nat.le_refl d) req
+  have dv : q ∣ b+2*d-2*r := by
+    apply Int.ofNat_dvd.mp
+    rw [Int.ofNat_sub (by omega), Int.natCast_mul]
+    exact div
+  exact Nat.le_trans (Nat.le_of_dvd (by omega) dv) (by omega)
+
 end DoubleFactorial.Odd
 #print axioms DoubleFactorial.Odd.slot
-
-

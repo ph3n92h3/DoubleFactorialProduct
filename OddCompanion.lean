@@ -68,7 +68,7 @@ theorem pairCompanion {b p s : Nat} {xs : List Nat} (rep : Represents b 2 xs)
   rw [Nat.pow_one] at le
   exact (co.symm.coprime_dvd_right le).symm
 
-private theorem findTerm {q b d : Nat} (pr : PrimeDivisor q) (big : 1<q)
+theorem findTerm {q b d : Nat} (pr : PrimeDivisor q) (big : 1<q)
     (h : q ∣ block b d) : ∃ j, 1≤j ∧ j≤d ∧ q ∣ b+2*j := by
   induction d with
   | zero => have := Nat.dvd_one.mp h; omega

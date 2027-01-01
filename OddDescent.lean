@@ -153,7 +153,7 @@ theorem centerDiv {D u v n : Nat} (g : UnitEq D u v) (e : 2 ∣ X D u v n) :
     contradiction
   exact (alternating D u v n).resolve_right fun d => oy (Nat.dvd_trans eu d)
 
-private theorem threeNorm {D u v n : Nat} (g : UnitEq D u v) (e : 2 ∣ X D u v n)
+theorem threeNorm {D u v n : Nat} (g : UnitEq D u v) (e : 2 ∣ X D u v n)
     (d : 3 ∣ D*(Y D u v n*Y D u v n)) : 3 ∣ D*(v*v) := by
   have h : ¬3 ∣ u := by
     intro t
@@ -167,7 +167,7 @@ private theorem threeNorm {D u v n : Nat} (g : UnitEq D u v) (e : 2 ∣ X D u v 
   rw [g] at sq
   omega
 
-private theorem cube {D u v : Nat} (h : UnitEq D u v) :
+theorem cube {D u v : Nat} (h : UnitEq D u v) :
     X D u v 3 ≤ 4*u^3 := by
   have e : X D u v 3 + 3*u=4*u^3 := by
     simp only [X,power,Nat.mul_one,Nat.mul_zero,Nat.add_zero]

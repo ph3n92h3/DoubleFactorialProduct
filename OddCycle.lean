@@ -129,7 +129,7 @@ private theorem unique {r δ : Nat} {s t : Cell} (v : Valid r δ s) (w : Valid r
     exact Nat.add_right_cancel (z.trans w.2.2.2.symm)
   cases s; cases t; simp_all
 
-private theorem cancel {r δ : Nat} (hd : 0<δ) (top : δ≤2*r) {i j : Nat}
+theorem returnOfCollision {r δ : Nat} (hd : 0<δ) (top : δ≤2*r) {i j : Nat}
     (l : i<j) (h : walk r δ i=walk r δ j) :
     ∃ n, 0<n ∧ n≤j ∧ walk r δ n=walk r δ 0 := by
   induction i generalizing j with
@@ -155,7 +155,7 @@ theorem period {r δ : Nat} (hd : 0<δ) (top : δ≤2*r) :
     rw [Nat.mul_succ (2*r), Nat.mul_assoc 2 r (2*r), Nat.mul_comm r (2*r)] at a
     omega
   · intro i j l hj h
-    obtain ⟨n,a,b,c⟩ := cancel hd top l (unique (valid hd top i) (valid hd top j) h)
+    obtain ⟨n,a,b,c⟩ := returnOfCollision hd top l (unique (valid hd top i) (valid hd top j) h)
     exact bad ⟨n,a,Nat.le_trans b hj,c⟩
 
 end DoubleFactorial.Odd.Cycle

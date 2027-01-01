@@ -4,6 +4,44 @@ import OddFundamental
 namespace DoubleFactorial.Odd.Uniform
 open Units Rank
 
+theorem nextPrime {w D y m B L : Nat} {ys : List Nat}
+    (ch : chain m ys) (hm : 1≤m) (sub : w ∣ value ys)
+    (eq : w=D*(y*y)) (py : 0<y) (md : D%4=3) (free : ∀ a, 1<a → ¬a*a ∣ D)
+    (pb : 0<B) (cover : ∀ q, PrimeDivisor q → 1<q → q%2=1 → q≤L → q ∣ B)
+    (l : B*m<D) (p : Nat) :
+    ∃ q e : Nat, q≠p ∧ L<q ∧ q≤m ∧ 1<q ∧ q%2=1 ∧ PrimeDivisor q ∧
+      Exact q (2*e+1) w := by
+  let P := if 0<p ∧ p≤m then p else 1
+  have bound : 0<P ∧ P≤m := by unfold P; split <;> omega
+  apply Classical.byContradiction
+  intro bad
+  have dv : D ∣ B*P := by
+    apply dividesOfOrders (by omega)
+    intro q hq prime odd
+    rcases prime.2 D with ⟨r,h⟩|co
+    · have cop := (prime.2 r).resolve_left fun z =>
+        free q hq (by rw [h]; exact Nat.mul_dvd_mul (Nat.dvd_refl _) z)
+      have ex : Exact q 1 D := ⟨r,by rw [Nat.pow_one,h],cop⟩
+      have cap := primeCap prime hq odd ch
+        (Nat.dvd_trans (by rw [eq,h]; exact Nat.dvd_mul_right_of_dvd (Nat.dvd_mul_right _ _) _) sub)
+      refine ⟨1,ex,?_⟩
+      rw [Nat.pow_one]
+      by_cases a : q≤L
+      · exact Nat.dvd_mul_right_of_dvd (cover q prime hq odd a) _
+      by_cases z : q=p
+      · have pe : P=q := by unfold P; split <;> omega
+        rw [pe]
+        exact Nat.dvd_mul_left _ _
+      obtain ⟨i,hy⟩ := exactAt prime hq y py
+      apply False.elim
+      apply bad
+      refine ⟨q,i,z,by omega,cap,hq,odd,prime,?_⟩
+      rw [eq,← Nat.pow_two,Nat.add_comm (2*i)]
+      exact ex.mul (hy.pow 2)
+    exact ⟨0,⟨D,by simp,co⟩,by simp⟩
+  exact Nat.not_le_of_lt l (Nat.le_trans (Nat.le_of_dvd (Nat.mul_pos pb bound.1) dv)
+    (Nat.mul_le_mul_left _ bound.2))
+
 /-- No distinguished large prime can account for the entire large-prime
     support of the squarefree kernel. The excluded p can be chosen afterwards. -/
 theorem twoLarge {b m D L : Nat} {xs : List Nat} (rep : Represents b 2 (m::xs))
@@ -19,36 +57,8 @@ theorem twoLarge {b m D L : Nat} {xs : List Nat} (rep : Represents b 2 (m::xs))
   have eq := Nat.add_right_cancel g
   obtain ⟨u,v,_,t⟩ := rep.2.2.2.2.1
   have ch : chain m (m::xs) := ⟨u,v,Nat.le_refl _,t⟩
-  let P := if 0<p ∧ p≤m then p else 1
-  have bound : 0<P ∧ P≤m := by unfold P; split <;> omega
-  apply Classical.byContradiction
-  intro bad
-  have dv : D ∣ df (2*L+1)*P := by
-    apply dividesOfOrders (by omega)
-    intro q hq prime odd
-    rcases prime.2 D with ⟨r,h⟩|co
-    · have cop := (prime.2 r).resolve_left fun z =>
-        free q hq (by rw [h]; exact Nat.mul_dvd_mul (Nat.dvd_refl _) z)
-      have ex : Exact q 1 D := ⟨r,by rw [Nat.pow_one,h],cop⟩
-      have cap := primeCap prime hq odd ch
-        (by rw [eq,h]; exact Nat.dvd_mul_right_of_dvd (Nat.dvd_mul_right _ _) _)
-      refine ⟨1,ex,?_⟩
-      rw [Nat.pow_one]
-      by_cases a : q≤L
-      · exact Nat.dvd_mul_right_of_dvd (element odd (by omega) (by omega)) _
-      by_cases z : q=p
-      · have pe : P=q := by unfold P; split <;> omega
-        rw [pe]
-        exact Nat.dvd_mul_left _ _
-      obtain ⟨i,hy⟩ := exactAt prime hq y py
-      apply False.elim
-      apply bad
-      refine ⟨q,i,z,by omega,cap,hq,odd,prime,?_⟩
-      rw [eq,← Nat.pow_two,Nat.add_comm (2*i)]
-      exact ex.mul (hy.pow 2)
-    exact ⟨0,⟨D,by simp,co⟩,by simp⟩
-  exact Nat.not_le_of_lt l (Nat.le_trans (Nat.le_of_dvd (Nat.mul_pos (pos _) bound.1) dv)
-    (Nat.mul_le_mul_left _ bound.2))
+  exact nextPrime ch (by omega) (Nat.dvd_refl _) eq py md free (pos (2*L+1))
+    (fun _ _ _ odd _ => element odd (by omega) (by omega)) l p
 
 private theorem blockCeiling {b d M : Nat} (le : b+2*d≤M) : block b d≤M^d := by
   induction d with

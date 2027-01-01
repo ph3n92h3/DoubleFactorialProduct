@@ -14,7 +14,7 @@
 \thispagestyle{plain}
 {\LARGE\bfseries A double factorial as a product of two\\double factorials\par}
 \medskip
-\textbf{Theorem.} Let $1\le a\le b$ and $c\ge1$ be integers. All solutions of $c!!=a!!b!!$ are
+\textbf{Computer-assisted classification.} Let $1\le a\le b$ and $c\ge1$ be integers. All solutions of $c!!=a!!b!!$ are
 \begin{equation}
  (a,b,c)=(1,n,n)\quad(n\ge1)\qquad\text{or}\qquad (a,b,c)=(r,r!!-2,r!!)\quad(r\ge4)\,.
 \end{equation}
@@ -147,7 +147,7 @@ $3$ through $32$ & $8000000$ & 48 & $8000009,\ 8000683$ & $(13,5)$\\
 \end{center}
 Indeed $13!!=7\cdot9\cdot11\cdot13\cdot15$, but $13!!=135135<13^5$. This is the recurrence solution $(5,13,15)$ with the smaller factor cancelled. No ordered candidate remains, proving the theorem. The accompanying \texttt{Sieve.cs} uses integer arithmetic. Run \texttt{pwsh -File verify.ps1} to reproduce the finite checks.
 
-\textbf{Formal verification.} A separate Lean 4 proof verifies the classification for $2\le a\le256$ with no upper bound on $b$ or $c$. It also verifies the reduction to two parity cases. The height estimates and full modular computation above are outside that kernel check.
+\textbf{Lean verification.} Via \texttt{Hickerson.Final}, \texttt{twoEven} settles all cases with an even index. By \texttt{twoResidual}, any ordered counterexample has $256<a<16\cdot3^{64}$, $c\ge65536$, $13!!\mid a!!$ and $d\ge2$, with $a<16\cdot3^{32}$ if $d=2$. The companion proof \texttt{twoOfRows} uses two open spectral inequalities and checked numerical columns. The extension to distances four and six and the modular search here are outside the Lean proof.
 \begingroup\small
 \begin{thebibliography}{B}
 \setlength{\itemsep}{0pt}
@@ -157,4 +157,3 @@ Indeed $13!!=7\cdot9\cdot11\cdot13\cdot15$, but $13!!=135135<13^5$. This is the 
 \end{thebibliography}
 \endgroup
 \end{document}
-

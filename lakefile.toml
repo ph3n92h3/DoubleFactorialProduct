@@ -1,6 +1,6 @@
 name = "double-factorial-product"
 version = "0.1.0"
-defaultTargets = ["DoubleFactorialProof", "OddClassification"]
+defaultTargets = ["DoubleFactorialProof", "OddClassification", "FullCoverage", "CertifiedSolutions"]
 
 [[lean_lib]]
 name = "DoubleFactorialProof"
@@ -28,7 +28,12 @@ roots = [
   "OddRank", "OddValuation", "OddStructure", "OddPair", "OddPell", "OddCharacters",
   "OddFour", "OddWindow", "OddThirteen", "OddUnits", "OddDescent", "OddMass",
   "OddUniform", "OddClasses", "OddEscape", "OddIndex", "OddCompanion",
-  "OddCycle", "OddContinuant", "OddFundamental", "OddMoving", "OddJoint", "OddRadical",
+  "OddCycle", "OddContinuant", "OddFundamental", "OddNorm", "OddMoving", "OddJoint", "OddRadical",
+  "OddLucas", "OddFrobenius", "OddPrimeLayer", "OddPrimitive", "OddBoth", "OddMassSplit", "OddFirstResidue", "OddPeriod", "OddSaving", "OddShort", "OddGrowth",
+  "OddRootCell", "OddHyperbola", "OddCharge", "OddWeighted", "OddQuadratic", "OddNear",
+  "OddRough", "OddPacking", "OddRoughBlock", "OddIndexSupport", "OddThreePart", "OddMixedHeight", "OddMixed", "OddFullIndex", "OddIndexedClass", "OddIndexCap", "OddClassCap", "OddBlockUpper",
+  "OddFiveGap", "OddDeep", "HeightBlock", "OddFiveBlock", "OddFiveRelations", "OddFiveSize", "OddFiveAll",
+  "OddLocal", "PairBound", "DistanceBound", "OddCoarse", "JuCheck", "PrimeQuotient", "PrimeRatio", "PrimeSharp",
   "OddClassification", "AllSolutions"
 ]
 
@@ -36,3 +41,17 @@ roots = [
 name = "Coverage"
 roots = ["CoverArithmetic", "CoverDigits", "CoverLogs", "CoverPlane", "CoverCheck"]
 globs = ["CoverArithmetic", "CoverDigits", "CoverLogs", "CoverPlane", "CoverCheck", "LogRows.+"]
+
+[[lean_lib]]
+name = "FullCoverage"
+roots = ["CoverSound", "FullCoverage", "HeightSlopes", "HeightLength", "HeightTwice", "HeightCap"]
+globs = ["CoverSound", "CoverRows.+", "FullCoverage", "HeightSlopes", "HeightLength", "HeightTwice", "HeightCap"]
+
+[[lean_lib]]
+name = "CertifiedSolutions"
+roots = ["CertifiedSolutions", "PricePlacement"]
+
+[[lean_lib]]
+name = "HeightPrices"
+roots = ["PrimeDigits","PrimeSteps","PriceCore","PriceCheck","PriceBands"]
+globs = ["PrimeDigits","PrimeRows.+","PrimeSteps","PriceCore","PriceCheck","PriceBands"]

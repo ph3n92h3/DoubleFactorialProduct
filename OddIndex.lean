@@ -4,7 +4,7 @@ import OddEscape
 namespace DoubleFactorial.Odd.Uniform
 open Units Rank
 
-private theorem front (b d : Nat) : block b (d+1)=(b+2)*block (b+2) d := by
+theorem front (b d : Nat) : block b (d+1)=(b+2)*block (b+2) d := by
   apply Nat.eq_of_mul_eq_mul_right (pos b)
   rw [← split,Nat.mul_comm (b+2),Nat.mul_assoc,← show df (b+2)=(b+2)*df b from rfl,← split,
     show b+2*(d+1)=b+2+2*d by omega]

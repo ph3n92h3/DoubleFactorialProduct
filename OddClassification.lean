@@ -1,3 +1,4 @@
+import OddBlockUpper
 import Solution
 import OddFloors
 import OddSmall
@@ -51,13 +52,6 @@ theorem coveredImpossible {b d : Nat} {xs : List Nat} (rep : Represents b d xs)
   · have ok := List.all_eq_true.mp (List.all_eq_true.mp directGood rows hr) t ht
     exact directSound rep ok len lo hi needs
 
-theorem upperBlock {b c d : Nat} (h : b+2*d ≤ c) : block b d ≤ c^d := by
-  induction d with
-  | zero => simp [block]
-  | succ d ih =>
-    rw [block, Nat.pow_succ, Nat.mul_comm _ c]
-    exact Nat.mul_le_mul h (ih (by omega))
-
 theorem lowerBlock {b a d : Nat} (h : a < b+2) (hd : 1 ≤ d) : a^d < block b d := by
   have aux : ∀ n, a^n ≤ block b n := by
     intro n
@@ -73,19 +67,30 @@ theorem lowerBlock {b a d : Nat} (h : a < b+2) (hd : 1 ≤ d) : a^d < block b d 
     exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_left a (aux d))
       (Nat.mul_lt_mul_of_pos_right (by omega) (blockPos _ _))
 
-theorem requiredBound {b d q : Nat} (hd : 1 ≤ d) (req : Required (block b d) d q) :
-    q ≤ b+2*d := by
-  obtain ⟨r,hr,div⟩ := slot hd (Nat.le_refl d) req
-  have dv : q ∣ b+2*d-2*r := by
-    apply Int.ofNat_dvd.mp
-    rw [Int.ofNat_sub (by omega), Int.natCast_mul]
-    exact div
-  exact Nat.le_trans (Nat.le_of_dvd (by omega) dv) (by omega)
+theorem impossibleOfHeight (cover : TableCoverage) {b d m : Nat} {xs : List Nat}
+    (rep : Represents b d (m::xs)) (large : 65536≤b+2*d) (h7 : 7≤m)
+    (bounds : HeightBounds (b+2*d) d m) : False := by
+  have ⟨_,_,hd,_,⟨hm,pm,_,tail⟩,e⟩ := rep
+  have len := bounds.2.1
+  have lower : 2^((b+2*d).log2-1) < b+2 := by
+    have t : 1 ≤ (b+2*d).log2 := (Nat.le_log2 (by omega)).mpr (by omega)
+    have h := Nat.log2_self_le (n:=b+2*d) (by omega)
+    have eq : 2^((b+2*d).log2-1)*2 = 2^(b+2*d).log2 := by
+      rw [← Nat.pow_succ, Nat.succ_eq_add_one, Nat.sub_add_cancel t]
+    omega
+  apply coveredImpossible rep large
+  apply cover (b+2*d) d m xs large hd h7 bounds ⟨hm,pm,Nat.le_refl _,tail⟩
+  · rw [← e]
+    exact lowerBlock lower (by omega)
+  · rw [← e]
+    exact upperBlock (Nat.le_refl _)
+  · rw [← e]
+    exact fun _ => requiredBound (by omega)
 
 theorem classify (estimate : AnalyticEstimate) (cover : TableCoverage) : Classification := by
   apply reduction.mpr
   intro b d xs rep
-  have ⟨hb,_,hd,ne,ch,e⟩ := rep
+  have ⟨_,_,_,ne,ch,_⟩ := rep
   by_cases large : 65536 ≤ b+2*d
   · cases xs with
     | nil => contradiction
@@ -97,22 +102,7 @@ theorem classify (estimate : AnalyticEstimate) (cover : TableCoverage) : Classif
         omega
       have h7 : 7 ≤ m := by omega
       have bounds := estimate b d m xs rep large h7
-      have len := bounds.2.1
-      have lower : 2^((b+2*d).log2-1) < b+2 := by
-        have t : 1 ≤ (b+2*d).log2 := (Nat.le_log2 (by omega)).mpr (by omega)
-        have h := Nat.log2_self_le (n:=b+2*d) (by omega)
-        have eq : 2^((b+2*d).log2-1)*2 = 2^(b+2*d).log2 := by
-          rw [← Nat.pow_succ, Nat.succ_eq_add_one, Nat.sub_add_cancel t]
-        omega
-      apply False.elim
-      apply coveredImpossible rep large
-      apply cover (b+2*d) d m xs large hd h7 bounds ⟨hm,pm,Nat.le_refl _,tail⟩
-      · rw [← e]
-        exact lowerBlock lower (by omega)
-      · rw [← e]
-        exact upperBlock (Nat.le_refl _)
-      · rw [← e]
-        exact fun _ => requiredBound (by omega)
+      exact False.elim (impossibleOfHeight cover rep large h7 bounds)
   · exact below _ _ _ rep (by omega) (by omega)
 
 theorem oddTwo {a b d : Nat} (ha : 2 ≤ a) (hab : a ≤ b) (pa : a%2 = 1)
@@ -143,4 +133,3 @@ end DoubleFactorial.Odd
 #print axioms DoubleFactorial.Odd.twoOddSmall
 #print axioms DoubleFactorial.Odd.classify
 #print axioms DoubleFactorial.Odd.twoFactor
-

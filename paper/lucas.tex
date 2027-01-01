@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164B64}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Pell powers and the size of the squarefree part}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\V}{\mathcal V}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\begin{document}
+{\LARGE\bfseries Pell powers and the size of the squarefree part\par}
+\medskip
+Let $b\ge m=u_1\ge\cdots\ge u_s\ge3$ be odd. After cancelling the largest double factorial, a non-recurrence solution would give
+\begin{equation}\label{block}
+ W=\prod_{j=1}^s u_j!!=\prod_{i=1}^d a_i\,,\qquad a_i=b+2i\,,\qquad d\ge2\,.
+\end{equation}
+Write $x_i=a_i+1$ and $w_i=a_i a_{i+1}=x_i^2-1$. We prove the following necessary condition without imposing a bound on the indices, their multiplicities or the radical of $W$.
+
+\textbf{Theorem.} Some $i$ with $1\le i<d$ has the following property for every factorization $w_i=Dy^2$ in positive integers,
+\begin{equation}\label{growth}
+ m^8<C_d D^7\,,\qquad C_d=1024^7\begin{cases}289^8&d=2\,,\\578^8&d\ge3\,.\end{cases}
+\end{equation}
+In particular one can take $D$ squarefree. The bound holds at every Pell index, including index one. For $d=2$ it implies that $D\le Am$ is impossible once $m\ge C_2 A^7$. Sections 1 and 2 give additional conditions at indices greater than one. Sections 3 and 4 prove \eqref{growth}. Sections 5--7 give \eqref{near} and a quadratic bound at index one. Sections 8--11 prove $n\le69$ and the quadratic bounds \eqref{constantpair}--\eqref{constantblock} for all indices. Sections 12--15 use quadratic characters and norms to constrain every factorization of the coefficient, including at index one.
+
+\head{1. Prime divisors of the Pell index}
+Suppose $x_i$ is the first coordinate of the $n$th power of a positive Pell unit with first coordinate greater than one. Its evenness forces $n$ odd by the duplication formula. For a prime $p=2k+1$ dividing $n$, first raise the unit to the power $n/p$. Call the resulting first coordinate $u$ and set $F=u^2-1$. Then $u$ is even and
+\begin{equation}
+ X_j+Y_j\sqrt F=(u+\sqrt F)^j\,,\qquad X_p=x_i\,,\qquad w_i=F Y_p^2\,.
+\end{equation}
+Put $A=X_k+(u+1)Y_k$ and $B=X_k+(u-1)Y_k$. Multiplication and the norm identity give
+\begin{equation}\label{split}
+ a_i=(u-1)A^2\,,\qquad a_{i+1}=(u+1)B^2\,,\qquad Y_p=AB\,.
+\end{equation}
+A common prime of $F$ and $Y_p$ must equal $p$, since $Y_p\equiv pu^{p-1}\pmod F$ and $\gcd(u,F)=1$. For $p\ge5$ with $p\mid F$ we have $v_p(Y_p)=1$. Indeed,
+\begin{equation}
+ 6Y_p\equiv6pu^{p-1}+Fp(p-1)(p-2)u^{p-3}\pmod{F^2}\,.
+\end{equation}
+Both $A$ and $B$ are at least $2^k+k>p$ for $k\ge2$. Thus each contains a prime $q\nmid F$. Since $a_i$ and $a_{i+1}$ are odd and differ by two, the two primes are distinct.
+
+\newpage
+\head{2. New primes and simultaneous valuations}
+Each $q$ has rank $p$ in $(Y_j)$. The addition formula and $\gcd(X_j,Y_j)=1$ give the Euclidean reduction of common divisors of $Y_j,Y_p$ to divisors of $Y_{\gcd(j,p)}$. As $Y_1=1$, we get $q\mid Y_j$ precisely when $p\mid j$. The binomial theorem gives $X_q\equiv u\pmod q$ and
+\begin{equation}
+ F Y_{q-1}Y_{q+1}=X_q^2-u^2\,.
+\end{equation}
+Hence $p$ divides $q-1$ or $q+1$ and $2p\le q+1$. If $e=v_q(Y_p)$, the corresponding endpoint $z$ of \eqref{split} satisfies
+\begin{equation}
+ q^{2e}\mid z\,,\qquad (q!!)^{2e}\mid W\,,\qquad d\le q\ \Longrightarrow\ v_q(W)=2e\,.
+\end{equation}
+The middle assertion uses the prime-power implication in \texttt{OddStructure}. For the last assertion, two distinct positions divisible by $q$ must differ by at least $q$.
+
+At $p=3$ the factors are $2u+1$ and $2u-1$. At least one contains a prime other than $3$. For $d=2$ with $13!!\mid W$ both do. If $2u+1=3^j$, then $j$ is even. Since $13\mid W$, reduction of \eqref{split} gives $3^j$ congruent to one of $0,3,12,2$ modulo $13$. Its cube is $1$, leaving only $3$. Thus $j-1$ is an odd multiple of three, so $3^j\equiv4\pmod7$. This contradicts $7\mid W$ in \eqref{split}. If $2u-1=3^j$, then $j$ is odd. The analogous residues modulo $13$ are $0,1,10,11$, leaving only $1$. Now $3^j\equiv6\pmod7$, again impossible. Thus every prime divisor of $n$ forces a prime of positive even order at \emph{each} endpoint of the pair in the remaining branch.
+
+\textbf{A bound using many primes at once.} Let $h\mid w_i$, with $3\nmid h$, and require $v_q(w_i)$ odd for every prime $q\mid h$. We may retain the full power of each such $q$. If $n>1$, then
+\begin{equation}\label{mass}
+ h^3<w_i\,.
+\end{equation}
+Indeed every $q\mid h$ divides $F$. Put $z=p$ if $p\ge5$ and $p\mid F$, and $z=1$ otherwise. The common-prime calculation proves $h\mid Fz^2$. Since $X_j\ge(u-1)Y_j$, iteration gives $Y_p\ge(2u-1)^{p-1}>Fz^3$. For $z=1$ the strict bound follows from $p\ge3$. Otherwise $u\ge4$ and $(2u-1)^4>125u^2$, with the induction step following from $(p+1)^3\le(2u-1)p^3$. Cubing $h\le Fz^2$ proves \eqref{mass}. The condition on orders may be checked in $W$ for all $q\ge d$. This proves the local test at every position. The Lean proofs run from \texttt{OddLucas} through \texttt{OddMassSplit} and \texttt{OddLocal}.
+
+\newpage
+\head{3. A shorter period for a varying coefficient}
+Every coefficient $D$ of a pair is $3$ modulo $4$ since $x_i$ is even and $y$ is odd. Write $D=r^2+\delta$, where $0<\delta\le2r$. For any positive integer $L$ with $4D\le L^8$, we have $2r\le L^4$. The reversible continued fraction in \texttt{OddCycle} visits triples $(q,t,k)$ satisfying
+\begin{equation}
+ 1\le q\le t\le2r\,,\qquad qk+t^2=\delta+2rt\,.
+\end{equation}
+For each $q,t$ there is at most one $k$. The elementary triangular count of these states allows a period of order $D$. A determinant gives a smaller bound.
+
+Fix $q$. For three states with $a<b'<c'$ in place of $t$ and last coordinates $i,j,k$, put $x=b'-a$ and $y=c'-b'$. The three quadratic relations yield
+\begin{equation}
+ q\bigl((x+y)j-yi-xk\bigr)=xy(x+y)\,.
+\end{equation}
+In particular if $q>L^3$, an interval of $L$ consecutive integers contains at most two possible $t$. Otherwise the positive product on the right would be less than $q$. This argument also works when $q$ has repeated prime factors.
+
+For $q\le L^3$ there are at most $L^7$ choices of $(t,q)$. For $q>L^3$ there are at most $L^4$ denominators and $L^3$ intervals of length $L$ per denominator. The two possible states per interval are distinguished by the existence of an earlier root in that same interval. Thus there are at most $3L^7$ states in total. Reversibility turns a collision into a return to the initial state after $1\le j\le3L^7$ steps.
+
+By the continuant identity of \texttt{OddContinuant}, at such a return there are integers $c'>0$ and $d'\ge0$ with $c'+d'\le2^j$ and $(rc'+d')^2-Dc'^2=1$. The alternative norm $-1$ is impossible modulo four. In particular a positive unit with first coordinate $s$ satisfies
+\begin{equation}\label{unit}
+ s\le r2^j\le2^{r+j}\le3^{4L^7}\,.
+\end{equation}
+This is \texttt{Cycle.denseUnit} in \texttt{OddPeriod}. No minimality assumption on the original solution is needed.
+
+\head{4. Length and the squarefree part}
+Write $T=v_3(W)$ and $f=\lfloor(d-1)/2\rfloor$. We first establish the uniform saving
+\begin{equation}\label{saving}
+ 2^T W^2\le m^{4T}\qquad(m\ge65536)\,.
+\end{equation}
+For a residual index $u=2j+1$, put $v=v_3(u!!)$. Counting the multiples of $3$ gives $j\le3v$. When $u<1024$, this implies $2^v(u!!)^2\le(2\cdot1024^6)^v\le m^{4v}$. For $1024\le u<4096$, counting multiples of $3$ and $9$ gives $2j\le5v$. Here $2\cdot4096^5\le m^4$ suffices.
+
+\newpage
+Suppose $u\ge4096$ and put $k=\lfloor\log_2 u\rfloor+1$. Iterating the odd Legendre formula gives $j\le2v+k$. We have $2k^2\le v$ since $13k^2\le2^{k-1}\le u\le6v+1$ for $k\ge13$. Pairing the outer terms of $3,5,\ldots,u$ gives $u!!\le(j+2)^j$, so $2^j(u!!)^2\le u^{2j}$. As $v\le j$ this suffices if $j\le2v$. Otherwise $u^{2k}\le2^{2k^2}\le2^{j-v}$ bounds the extra powers of $u$. Multiplying over the list proves \eqref{saving}.
+
+Put $\ell=\lfloor\log_2 m\rfloor+1$ and $K=T-f$. Since $m^d<W$, \eqref{saving} gives $2d\le4T$ and $T\le4\ell K$. The largest power of three in a single position is at least $3^K$ by the factorial correction. With $c=b+2d$, reflection about the midpoint gives $c^d\le((b+2)c)^d\le W^2$, so $Kd\le4\ell T$. Thus $d\le16\ell^2$. The inequality $192\ell^2\le2^{\ell-1}$ holds from $\ell=17$ on by induction. Hence $12d\le m\le6T+1$, $T\le2K$ and $d\le8\ell$. See \texttt{OddSaving} and \texttt{OddShort}.
+
+The simultaneous valuation estimate \texttt{Uniform.commonPair} selects a single adjacent pair for which any positive Pell unit of height $s\le3^h$ gives $T\le12h+2f+14$. Using \eqref{unit} yields
+\begin{equation}
+ m\le6T+1\le288L^7+12f+85\,.
+\end{equation}
+For $d=2$ this gives $m\le289L^7$ since $L\ge2$. In general $12f\le6d\le m/2$ when $m\ge65536$, giving $m\le578L^7$. The latter inequality holds directly for smaller $m$. Take $L$ minimal. Then $L^8<256\cdot4D$, proving \eqref{growth}. The proof is in \texttt{OddGrowth}.
+
+\textbf{Prime support.} For $m\ge C_d(4^H)^7$ the squarefree part of this pair exceeds $4^H m$. All its prime factors are at most $m$. The product of the primes up to $H$ is at most $4^H$ by the binomial argument in \texttt{OddRadical}. Therefore at least two distinct primes above $H$ occur to odd order in this pair. This is \texttt{twoLargeAll}.
+
+\newpage
+\head{5. A divisor bound for squarefree coefficients}
+For $v\ge1$ put $L(v)=\lfloor\log_2 v\rfloor+1$. The following sharper bounds hold with no upper limit on $m$. For the first two bounds take $D$ squarefree and suppose $x_i$ is the first coordinate of the least positive unit for $D$. In that case,
+\begin{align}
+ m^2&<1296D\quad(d=2)\,,\\
+ m^2&<(18d+4)^2D\quad(1\le i<d)\,.\label{quadratic}
+\end{align}
+At arbitrary indices, if $d=2$ or $m\ge65536$, there is a single position $i$ such that every representation $w_i=Dy^2$ satisfies
+\begin{equation}\label{near}
+ m^2<(1200L(m))^2D\,.
+\end{equation}
+In the last assertion $D$ need not be squarefree. We first prove a height estimate for a squarefree coefficient, then apply it to the squarefree part of $D$.
+
+Write $D=r^2+\delta$ as in Section 3 and $N=2r$. A valid state $(q,t,k)$ determines a root $t-r$ of $D$ modulo $q$. Fix one such root $a-r$ for this denominator. Put
+\begin{equation}
+ A=\gcd(q,t-a)\,,\qquad B=q/A\,.
+\end{equation}
+Since $q\mid(t-a)(t+a-2r)$, we have $B\mid t+a-2r$. If $g=\gcd(A,B)$, then $g^2\mid q$ and $g\mid2(a-r)$. A square cannot be $3$ modulo $4$, so $4\nmid q$ and $g$ is odd. Thus $g\mid a-r$, implying $g^2\mid D$ and $g=1$. Consequently $A,B$ determine $t$ modulo $q$ by the two congruences. The integer $C=\lfloor t/q\rfloor$ then determines $t$ itself and the relation of Section 3 determines $k$. In particular each state is determined by a positive triple with $ABC\le N$.
+
+For $i=\lfloor\log_2 A\rfloor$, $j=\lfloor\log_2 B\rfloor$, put $a'=A-2^i$, $b'=B-2^j$. The integer
+\begin{equation}
+ ((C-1)2^j+b')2^i+a'<C2^{i+j}\le N
+\end{equation}
+determines the triple once $i,j$ are fixed. There are at most $NL(N)^2$ states. These are the proofs of \texttt{matchUnique} and \texttt{divisorPeriod}. We can save another logarithm in the height by accounting for consecutive subtractions together.
+
+\head{6. A bound for the fundamental unit}
+Denote the two continuants in \texttt{OddContinuant} by $u,v$. The linear form $P=tu+qv$ starts at $1$. A subtraction replaces $(t,u,v)$ by $(t-q,u,u+v)$ with $q$ unchanged. This preserves $P$. A reciprocal step, which occurs exactly when $q\le t<2q$, gives continuants $(u+v,u)$ and a new numerator and denominator at most $N$. Since $P\ge q(u+v)$, the increase is by a factor at most $2N/q$. Assign this step the weight $L(\lfloor N/q\rfloor)$ and assign every other step weight zero. The factor is at most two raised to twice the weight.
+
+\newpage
+Take the least positive return to the initial state. The states before this return are distinct by reversibility. Each reciprocal step has $C=1$ and hence is determined by $A,B$ alone. Its weight counts the integers $j\ge0$ for which $AB2^j\le N$. For each such integer retain $i=\lfloor\log_2 A\rfloor$ and set
+\begin{equation}
+ z=(B-1)2^i+A-2^i\,,\qquad e=(2z+1)2^j\,.
+\end{equation}
+Then $z<AB$, so $e<2N$. The order of $e$ at two recovers $j$. Its odd part recovers $z$, which together with $i$ recovers $A,B$. Thus the total weight is at most $2NL(N)$. At the return, $P=2ru+v\ge ru+v$. The same norm identity used in \eqref{unit} now gives a positive Pell solution satisfying
+\begin{equation}\label{heightsharp}
+ s=ru+v\le2^{4NL(N)}\,.
+\end{equation}
+The kernel proofs are \texttt{cheapReturn} and \texttt{weightedUnit}. No list of coefficients or fundamental units is required.
+
+\head{7. Consequences for the moving square class}
+For a fundamental solution we have $x_i\le s$. When $d=2$, the inequality $m\ge18N$ would force the largest $8N$ terms in $m!!$ to be at least $2N\ge2^{L(N)}$. This contradicts
+\begin{equation}
+ 2^{8NL(N)}\le m!!\le W=x_1^2-1<2^{8NL(N)}\,.
+\end{equation}
+Hence $m<18N$, and $N^2<4D$ proves the first bound in Section 5. For general $d$, suppose $m\ge(9d+2)N$ and take $k=(4N+1)d$. Since $N\ge2$, we have $2N+2k\le m$. Also $b\ge m$ and $x_i>b$ give $c<2x_i$. We obtain
+\begin{equation}
+ 2^{kL(N)}\le m!!\le W\le c^d<2^{(4NL(N)+1)d}\le2^{kL(N)}\,,
+\end{equation}
+proving \eqref{quadratic}. For $d=2$ with $13!!\mid W$ and $1296D\le m^2$, this forces a higher index for the squarefree part. Consequently both endpoints must have a prime of positive even order, and \eqref{mass} holds for every permitted $h$. This is \texttt{Lucas.quadraticTest}.
+
+Finally choose the position from Section 4 and apply \eqref{heightsharp} to the squarefree part $E$ of $D$, with $N=2\lfloor\sqrt E\rfloor$. The simultaneous valuation estimate gives
+\begin{equation}
+ m\le288NL(N)+12f+85\,.
+\end{equation}
+If $N\le m$, use $L(N)\le L(m)$. For $d=2$ we have $f=0$. For $m\ge65536$, use $12f\le m/2$ and $NL(m)\ge34$. In both cases $m\le600NL(m)$, which also holds when $N>m$. Squaring gives \eqref{near} since $N^2<4E\le4D$.
+
+\newpage
+\head{8. Descent through a composite divisor of the index}
+Fix an odd $P\ge3$. Let $r>1$ have all its prime divisors above $P$. For a pair, every such divisor $r$ of a Pell index $n$ satisfies
+\begin{equation}\label{roughpair}
+ (P!!)^{2r}<m^{3P}\,,\qquad \left(\frac{P+1}{2}\right)^r<m^6\,.
+\end{equation}
+For any length $d\ge2$ there is a position $i$ depending on $P$ such that \emph{every} expansion at $x_i$ and every such divisor $r$ of its index satisfy $(P!!)^r<m^{3P}$. In particular if $P!!\ge m^3$, all prime factors of every index at this position are at most $P$.
+
+\textbf{Transport of prime powers.} At a prime step $p\mid r$, write $w_i=F Y_p^2$ as in Section 1. No prime $q\le P$ dividing $w_i$ divides $Y_p$. For $q\mid F$ this follows from $q\ne p$, and otherwise from $2p\le q+1$ in Section 2. Thus the full powers of all these primes divide $F$. Furthermore
+\begin{equation}
+ w_i+1=X_p^2\ge u^{2p}=(F+1)^p>F^p+1\,.
+\end{equation}
+Repeat the same step on the remaining expansion. This gives $G_i^r<w_i$ with $G_i$ still containing all the indicated prime powers. This proof also applies to any set of primes $q$ which, for each $p\mid r$ prime, satisfy $q\ne p$ and fail at least one of $q\equiv\pm1\bmod p$ and $2p\le q+1$.
+
+\textbf{Amount retained.} Suppose $G$ contains the full powers of primes at most $P$ dividing $W$. We claim that $G^s<W^2$ for an integer $s\ge2$ implies $(P!!)^s<m^{3P}$. Otherwise, retain the factor $v!!$ for every residual index $v<P$. For $v\ge P$ retain $(P!!)^a$, where $a$ is the odd Legendre sum at $P$, defined even when $P$ is composite. The inequality $aV_q(P)\le V_q(v)$ is \texttt{Rank.compare}, proved by dilation. Also $v/P<\fl{v/P}+1\le3a$. Hence
+\begin{equation}
+ (v!!)^2\le m^{v-1}\le m^{3Pa}\le (P!!)^{sa}\,.
+\end{equation}
+The product retained divides $G$, so $W^2\le G^s$, as claimed. Taking $s=2r$ proves the first part of \eqref{roughpair}. Put $B=(P+1)/2$ and $k=\lceil B/2\rceil$. The largest $k$ terms in $P!!$ are at least $B$. Since $3P\le12k$, the second inequality follows. Taking $P=p-2$ gives $((p-1)/2)^{p^j}<m^6$ whenever $p^j\mid n$, $p\ge5$ prime and $j\ge1$.
+
+For the general assertion suppose every position admits a violating divisor $r_i$. Put $s=\min_i r_i$ and $G=\prod_i G_i$. All required prime powers of $W$ divide $G$ because $W\mid\prod_i w_i$. Each endpoint occurs once and each interior term twice, whence $G^s<\prod_i w_i\le W^2$. The preceding claim contradicts the violation at the minimum. See \texttt{OddRough}, \texttt{OddPacking}, \texttt{OddRoughBlock} and \texttt{OddIndexSupport}.
+
+\newpage
+\head{9. A common position and the part prime to three}
+We now combine the arithmetic of the index with the verified distance-two bound. The conclusion will be that $n\le69$ at one position for \emph{every} expansion. We always take a positive unit with first coordinate $u>1$. Let $T=v_3(W)$, $f=\fl{(d-1)/2}$, $k=\max(0,T-f)$ and $t=\fl{\log_2 c}$, where $c=b+2d$. Fix a position $i$ such that $3^k\mid w_i$, supplied by Section 4. The only analytic input in Sections 9--11 is
+\begin{equation}\label{coarseZ}
+ w_i\le 2^{128}P^{11}
+\end{equation}
+for any positive multiple $P$ of all primes in $w_i$. The proof in \texttt{upstream/PairBridge.lean} combines the spectral and local theorems of the Hickerson project with \texttt{GainAdapter}. It uses no factorial classification or endpoint table.
+
+Let $r>1$ divide $n$ with $\gcd(r,6)=1$. Descent as in Section 8 preserves $3^k$ in $s^2-1$ for the first coordinate $s$ at index $n/r$. Thus $3^k\le s+1$ since $3$ cannot divide both neighbours. As $s\ge2$ we have $s-1\ge3^{\max(0,k-1)}$. It follows that
+\begin{equation}\label{transport}
+ 2^{3r\max(0,k-1)}\le(s^2-1)^r<w_i\,.
+\end{equation}
+We claim $r<25$. If $r\ge25$ then $t\ge25$ by $x_i\ge u^n$. For $m<100000$ the first three valuation layers give $u_j!!\le 2^{38 v_3(u_j!!)}$, with $38$ replaceable by $18$ when $m\le128$. The inequalities
+\begin{equation}
+ 75\max(0,k-1)<2(t+1)\,,\qquad (t-2)d\le38T\,,\qquad m\le6T+1
+\end{equation}
+imply $t<100$ by using $(t-2)(d-2)\ge98(d-2)$ if $t\ge100$. Now $(t-2)(d-2)\ge23(d-2)$ gives $m\le128$. Replacing $38$ by $18$ yields a contradiction, separating $d=2$ from $d\ge3$ to retain the exact value of $f$ in a pair.
+
+For $m\ge100000$, the first three layers give $13m\le54T+60$, and $d\le8L(m)$ implies $400d\le m$ since $3200(j+1)\le2^j$ for $j\ge16$. The integer prime product bound \texttt{Primorial.largeCover} gives a choice of $P$ in \eqref{coarseZ} with $P\le 2^{\fl{1613m/1000}}$. Consequently
+\begin{equation}\label{largecontrol}
+ 13m\le54T+60\,,\qquad 400d\le m\,,\qquad w_i\le2^{128+11\fl{1613m/1000}}\,.
+\end{equation}
+These inequalities contradict \eqref{transport} at $r\ge25$. Thus the part of $n$ prime to three is less than $25$. Its prime divisors are at least five, so
+\begin{equation}\label{shape}
+ n=3^a r\,,\qquad r=1\quad\text{or}\quad r\ \text{prime with}\ 5\le r<25\,.
+\end{equation}
+The proof is \texttt{Lucas.shapeAt} in \texttt{OddThreePart}.
+
+\newpage
+\head{10. A primitive divisor at the full index}
+For an expansion at this position put $F=u^2-1$ and use the normalized sequence $X_j+Y_j\sqrt F=(u+\sqrt F)^j$. For $n>1$ at least one of $z=X_n-1,X_n+1$ has an odd prime $q\nmid F$ of rank exactly $n$, meaning that $q\mid Y_j$ if and only if $n\mid j$. Both sides have such a prime when $n\ne3$ or $13!!\mid w_i$.
+
+\textbf{Prime powers.} For $n=p^{a+1}$ perform the last step at $s=X_{p^a}$. Section 1 supplies a prime on each side outside $s^2-1$ when $p\ge5$. At $p=3$ the two new factors are $2s+1$ and $2s-1$. At least one is prime to three and greater than one. For $a\ge1$ the preceding cube gives $9\mid s^2-1$ whenever $3\mid s^2-1$, by $Y_3=4F+3$ applied at that step. Thus $9\nmid4(s^2-1)+3$ and neither factor can be a pure power of three. When $a=0$ and $13!!\mid w_i$, the congruences at $7,13$ exclude both pure powers as in Section 2. Since a new prime divides $Y_n$ but not $Y_{p^a}$, the gcd law for $Y$ forces its rank to be $n$. This argument also applies to any prime power dividing an index after first absorbing the complementary exponent into the base.
+
+\textbf{Mixed indices.} By \eqref{shape} we may write $n=Kp=3J$ with $K=3^a\ge3$ and $p\ge5$ prime. Put $C=X_K^2-1$, $B=X_J^2-1$. Suppose that all primes of $z$ divide $C$ or $B$. The last step of degree $p$ increases the orders at primes of $C$ only at $p$, and there by at most two. Every other prime of $z$ has rank $p$ at this last step, hence is at least $2p-1$. Such a prime must divide $B$, and its order does not increase at the last cubic step. We obtain
+\begin{equation}
+ z\mid p^2 C\gcd(z,B)\,.
+\end{equation}
+But $C\ge675$ and $p^6<C^{p-3}$ by induction from $p=5$. Growth at the last step gives $C^p\le z^2$. Also $X_n=X_J+4BX_J$ implies $\gcd(z,B)\le X_J+1$, with $(X_J+1)^3\le X_n-1$. Thus
+\begin{equation}
+ (p^2 C)^3<z^2\,,\qquad \gcd(z,B)^3\le z\,,
+\end{equation}
+a contradiction. A prime outside both predecessors has rank $n$ because every proper divisor of $n$ divides $K$ or $J$.
+
+By the Frobenius test of Section 2 the prime obtained on each applicable side satisfies
+\begin{equation}\label{fullrank}
+ q\equiv\pm1\pmod{2n}\,,\qquad 2n\le q+1\,,\qquad q^{2e}\mid z\,,\qquad (q!!)^{2e}\mid W
+\end{equation}
+with $e\ge1$. Moreover $v_q(W)=2e$ when $q\ge d$. In a pair with $13!!\mid W$ the two primes are distinct by coprimality. See \texttt{OddPrimeLayer}, \texttt{OddMixedHeight}, \texttt{OddMixed} and \texttt{OddFullIndex}.
+\newpage
+\head{11. An absolute bound on all indices}
+At the position of Section 9, lifting in the quadratic ring gives
+\begin{equation}
+ 3^k\mid n^2(X_3^2-1)\,,\qquad 3^k\le8n^2u^3\,.
+\end{equation}
+Indeed, when $k>0$, the divisibility $u\mid X_n$ gives $3\nmid u$, whence $3\mid F$. Apply \texttt{Units.liftNorm} at three. Only one of $X_3-1$ and $X_3+1$ can supply a power of three, and $X_3=4u^3-3u$. This proves the second inequality without squaring the cubic height.
+
+Suppose $n\ge81$. Formula \eqref{fullrank} and the prime support of $W$ give $2n\le m+1\le6T+2$, so $T\ge27$. For positive integers $A,K,H$ with $(8n^2)^A\le2^K$ and $u^{2n}\le 2^H$ we have
+\begin{equation}\label{expense}
+ 3k A\cdot81\le2K\cdot81+3AH\,.
+\end{equation}
+To see this, raise $2^{3k}\le(8n^2)^2u^6$ to $81A$. For $m<100000$ take $(A,K,H)=(5,3T,2(t+1))$. The cost bound follows from $(8(3T+1)^2)^5\le 2^{3T}$ by induction from $27$, with successive ratios bounded by $(9/8)^{10}<8$. Since $t\ge81$, \eqref{expense} contradicts $(t-2)d\le38T$ by expanding around $d=2$ and using $(t-2)(d-2)\ge79(d-2)$. For $m\ge100000$ take
+\begin{equation}
+ (A,K,H)=(32,T,129+11\fl{1613m/1000})\,.
+\end{equation}
+Here \eqref{largecontrol} gives $T\ge2048$. Induct from $2048$ using $(257/256)^{64}<2$. Now \eqref{expense} contradicts \eqref{largecontrol}. Hence $n<81$. In \eqref{shape}, $a\le1$ gives $n\le3\cdot23$, $a=2$ gives $n\le9\cdot7$, and $a\ge3$ forces $n=27$. Thus $n\le69$ in all cases.
+
+\textbf{The moving coefficient.} Take any $w_i=Dy^2$, and remove square factors from $D$ to obtain $E\le D$. Use the least unit for $E$ and its index $n$ at $x_i$. With $N=2\fl{\sqrt E}$, Section 6 gives $x_i\le(2u)^n\le2^{(4NL(N)+1)n}$. For a pair and $n>1$, if $m\ge18Nn$, the last $(8N+1)n$ factors in $m!!$ are at least $2N$, since $N+n\le Nn$. As $L(N)\ge2$, their product is at least $x_i^2>W$. For $n=1$ use Section 7. In a longer block, $m\ge(18dn+4)N/2$ leaves room for $(4N+1)nd$ factors of size at least $2N$. Their product is at least $(2x_i)^d>c^d$. Thus
+\begin{align}
+ m^2 &<(36n)^2D\le2484^2D &&(d=2)\,,\label{constantpair}\\
+ m^2 &<(18dn+4)^2D\le(1242d+4)^2D &&(d\ge3)\,.\label{constantblock}
+\end{align}
+In particular, for $d=2$ and $13!!\mid W$, the inequality $(36B)^2D\le m^2$ with $B\ge1$ forces both tests \eqref{fullrank} at a common index $B<n\le69$. The proofs are in \texttt{OddIndexedClass}, \texttt{OddIndexCap} and \texttt{OddClassCap}.
+\newpage
+\head{12. Simultaneous character tests at index one}
+We give two obstructions independent of the index and of any height estimate. Write $w_i=z(z+2)$ with $z$ odd and let $J(t,Q)$ denote the Jacobi symbol $\bigl(\frac{t}{Q}\bigr)$. There is no bound on the number of prime factors in any modulus below.
+
+\textbf{A factor of the square class.} Suppose $w_i=QE y^2$ with $\gcd(Q,E)=1$ and $Q\equiv5\pmod8$. Then
+\begin{equation}\label{jac-cross}
+ \exists p\mid E\ \text{prime with}\ J(Q,p)=-1\qquad\text{or}\qquad \exists q\mid Q\ \text{prime with}\ J(E,q)=-1\,.
+\end{equation}
+In particular some prime of $E$ is a quadratic nonresidue at a prime of $Q$. Thus a whole class is impossible whenever every prime in $E$ is a square modulo $Q$.
+
+To prove this, split the factors between the two coprime neighbours,
+\begin{equation}
+ Q=RS\,,\qquad E=AB\,,\qquad z=RAu^2\,,\qquad z+2=SBv^2\,.
+\end{equation}
+Reducing the two equations modulo $S$ and $R$, respectively, gives
+\begin{equation}
+ J(R,S)J(A,S)=J(-2,S)\,,\qquad J(S,R)J(B,R)=J(2,R)\,.
+\end{equation}
+Since $RS\equiv1\pmod4$, $R$ and $S$ lie in the same class modulo four. The reciprocity sign $J(R,S)J(S,R)=J(-1,S)$ cancels the sign on the right. Hence
+\begin{equation}
+ J(Q,A)J(E,R)=J(A,S)J(B,R)=J(2,Q)=-1\,.
+\end{equation}
+Here $J(Q,A)=J(A,Q)$ and $J(A,R)^2=1$. Multiplicativity gives \eqref{jac-cross}. For the first alternative use reciprocity once more, then factor the denominator. For the second, factor the numerator. The result concerns an arbitrary partition of the square class, including composite $Q$. For example, $w_i=3P y^2$ is impossible for every prime $P\equiv13\pmod{24}$, since reciprocity gives $J(3,P)=J(P,3)=1$.
+
+\textbf{A modulus from the square part.} Let $w_i=Dy^2$. Take any $Q\mid w_i$ coprime to $D$ with $Q\equiv5$ or $7\pmod8$. Then
+\begin{equation}\label{jac-aux}
+ \exists p\mid D\ \text{prime with}\ J(p,Q)=-1\qquad\text{or}\qquad \exists q\mid Q\ \text{prime with}\ J(-D,q)=-1\,.
+\end{equation}
+Indeed write $D=RS$, $z=Ru^2$, $z+2=Sv^2$, and $Q=LM$ with $L\mid z$ and $M\mid z+2$. Then $J(R,M)=J(-2,M)$ and $J(S,L)=J(2,L)$. Multiplication yields
+\begin{equation}
+ J(R,Q)J(-D,L)=J(-2,Q)=-1
+\end{equation}
+since $J(R,L)^2=1$. For $d=2$ one may choose any such modulus dividing $m!!$. Both proofs are in \texttt{upstream/JacobiClass.lean}.
+
+\newpage
+\head{13. Primes outside an adjacent product}
+For a moving square class $w_i=Dy^2$ there is a test that uses a positive definite quadratic form. Suppose that
+\begin{equation}\label{auxnorm}
+ X^2+D S^2=Q T^2\,,\qquad Q\equiv5\pmod8\,,\qquad \gcd(D,QT)=\gcd(S,Q)=1\,.
+\end{equation}
+Then some prime occurring to odd order in $Q$ does not divide $w_i$. In particular, for $d=2$ such a prime must exceed $m$. This excludes every class admitting \eqref{auxnorm} with all odd-order primes at most $m$, regardless of the size of $Q$ or of its square factors.
+
+\textbf{Proof.} First suppose $Q\mid w_i$. At any prime $p\mid D$, reducing \eqref{auxnorm} modulo $p$ gives $J(Q,p)=1$ since $p\nmid QT$. Reciprocity gives $J(p,Q)=1$. At any prime $q\mid Q$ we similarly have $J(-D,q)=1$ since $q\nmid DS$. This contradicts \eqref{jac-aux}. Now write $Q=E h^2$ with $E$ squarefree. Replacing $(Q,T)$ by $(E,hT)$ preserves \eqref{auxnorm} because $h$ is odd. Hence $E\nmid w_i$, and a prime of $E$ is absent from $w_i$. In a pair $w_1=W$ contains every odd prime up to $m$.
+
+For a block of any length and any prime $q\le m$ with $q\equiv5\pmod8$, choose a term divisible by $q$ and one of its neighbours. This fixes a position $i$ for which \eqref{auxnorm} with $Q=q$ is impossible for every decomposition $w_i=Dy^2$. The position may depend on $q$. A prime missing from $w_i$ can occur elsewhere in a longer block.
+
+\textbf{A progression for every coefficient.} Since $w_i\equiv3\pmod4$, necessarily $D\equiv3\pmod4$. There are an odd $r<64$ and a fixed $T\in\{2,4\}$ such that for every integer $j\ge0$,
+\begin{equation}\label{normseq}
+ Q_j=\frac{1+D(r+64j)^2}{T^2}\equiv5\pmod8\,.
+\end{equation}
+Each $Q_j$ has an odd-order prime missing from $w_i$. Indeed \eqref{auxnorm} holds with $X=1$ and $S=r+64j$, so both coprimalities are automatic.
+
+To construct $r$, take $T=2$ for $D\equiv3\pmod8$ and $T=4$ for $D\equiv7\pmod8$. Starting with $r=1$ modulo $8$ in the equation $1+Dr^2\equiv5T^2$, lift the equation from modulus $8k$ to modulus $16k$ by retaining $r$ or adding $4k$. The change is
+\begin{equation}
+ D(r+4k)^2-Dr^2=8kD(r+2k)\equiv8k\pmod{16k}\,.
+\end{equation}
+The representative can be kept below half the current modulus. At modulus $8T^2$ it is below $4T^2\le64$. Adding $64j$ preserves the square modulo $128$. The construction is in \texttt{OddNorm.lean}, and the support conclusions are in \texttt{upstream/NormEscape.lean}.
+
+\textbf{Scope.} At $n=1$ the rank condition \eqref{fullrank} is unavailable. The bound $m^2<1296D$ is compatible with $D\le4^m$. To rule out every remaining pair by \eqref{auxnorm} one would need a norm with all odd-order primes at most $m$ for each admissible coefficient. The lifting argument fixes the residue of the norm and gives no such control of its prime factors.
+
+\newpage
+\head{14. A restriction on every factorization}
+Write $w_i=z(z+2)=uvy^2$ with $u,v,y>0$. In a pair, every such factorization satisfies
+\begin{equation}\label{splits}
+ \begin{cases}4m<49u+v&\text{if }uv\equiv3\pmod8\,,\\16m<961u+v&\text{if }uv\equiv7\pmod8\,.\end{cases}
+\end{equation}
+Taking $u=1$ gives $D>m$ for every $W=Dy^2$ when $m\ge65$. The squarefree part of $W$ then has at least two prime divisors, since every prime of $W$ is at most $m$. This argument uses no height estimate or table of candidates.
+
+At arbitrary length, failure of \eqref{splits} at position $i$ forces an odd prime $p\le m$ and a position $j$ outside the pair such that
+\begin{equation}\label{displaced}
+ p\mid a_j\,,\qquad J(j-i,p)=J(1-(j-i),p)=-1\,.
+\end{equation}
+In a triple, the remaining term must therefore contain a prime $p\equiv3\pmod8$, since the arguments of the two symbols are $2$ and $-1$ in some order.
+
+\textbf{Allowing common primes.} Put $w_i=Dy^2$ with $D$ squarefree. Suppose
+\begin{equation}\label{sharednorm}
+ x^2+D=Qt^2\,,\qquad Q\equiv5\pmod8\,.
+\end{equation}
+We claim that some prime $p$ of odd order in $Q$ satisfies
+\begin{equation}\label{bothsigns}
+ p\nmid w_i\,,\qquad J(-2z,p)=J(2(z+2),p)=-1\,.
+\end{equation}
+Absorb the square part of $Q$ into $t$. Then $Q$ is squarefree and its residue modulo eight is unchanged. Also $\gcd(t,D)=1$, since a common prime would divide $x$ and its square would divide $D$.
+
+Write $z=Re^2$, $z+2=Sf^2$, $D=RS$. Put $L=\gcd(Q,z)$ and $M=Q/L$, so $\gcd(M,z)=1$. To track the common primes of $R$ and $L$, put $G=\gcd(R,L)$, $R=GA$, $L=GB$ and $N=BM$. Then $G\mid x$, so division by $G$ gives
+\begin{equation}
+ G(x/G)^2+AS=Nt^2\,.
+\end{equation}
+Here $\gcd(G,AS)=\gcd(G,N)=\gcd(A,Q)=1$. Reduction modulo $G$ gives $J(S,G)=J(A,G)J(N,G)$. Modulo $B$, the identity $x^2\equiv-RS$ gives $J(S,B)=J(-R,B)$, since $B$ is coprime to $RS$. Also $J(A,Q)=J(Q,A)=1$ by reciprocity and reduction modulo $A$. Consequently
+\begin{align}
+ J(S,L)J(-R,M)= {}&J(S,G)J(-R,N)\notag\\
+ = {}&J(A,Q)J(-1,N)J(G,N)J(N,G)=1\,.
+\end{align}
+The signs cancel because $GN=Q\equiv1\pmod4$. Now $J(S,L)=J(2,L)$ and $J(-R,M)=J(-z,M)$. Multiplying by $J(2,Q)=-1$ yields $J(-2z,M)=-1$. Choose a prime $p\mid M$ with $J(-2z,p)=-1$. It cannot divide $z+2$ since $-2z$ would be a square modulo $p$. Finally $-z(z+2)\equiv(xy)^2\pmod p$ gives the second sign of \eqref{bothsigns}.
+
+\newpage
+\head{15. Constructing a small norm and excluding prime sets}
+First take $D=uv$ squarefree. Choose $t=2$ if $D\equiv3\pmod8$ and $t=4$ otherwise. Start with $r=1$ as a solution of $D+u^2r^2\equiv5t^2\pmod8$. As in Section 13, lift this congruence to modulus $8t^2$. At each step the increment is multiplied by the odd number $u^2$. Reflecting $r$ to $4t^2-r$ if necessary gives $1\le r\le2t^2-1$. Set $x=ur$. Then
+\begin{equation}
+ Q=uB\,,\qquad B=\frac{ur^2+v}{t^2}\,.
+\end{equation}
+The integer $B$ is odd because $u$ is odd and $Q\equiv5\pmod8$. Failure of \eqref{splits} gives $B\le m$ by $r\le7$ or $r\le31$. The prime in \eqref{bothsigns} divides $B$ since it cannot divide $u$. Thus $p\le m$ and $p\mid m!!$, so $p\mid a_j$ for some $j$. Reducing $-2z$ and $2(z+2)$ modulo $p$ gives $4(j-i)$ and $4(1-(j-i))$, proving \eqref{displaced}. When $d=2$ no such $j$ exists.
+
+For general $uv$, write $uv=Dh^2$ with $D$ squarefree. Split $D$ into factors dividing $u$ and $v$, respectively. Neither factor increases and the residue modulo eight is preserved, so the argument still applies. The proofs are in \texttt{OddNorm.lean} and \texttt{upstream/SharedNorm.lean}. When all splits satisfy \eqref{splits}, this construction no longer guarantees $B\le m$.
+
+\textbf{Discarding prescribed primes.} Suppose $d=2$. Fix a positive integer $R$ with $65R\le m$. After omitting all primes dividing $R$, at least two distinct primes still occur to odd order in $W$. To see this, let $D$ be the squarefree part of $W$ and take any integer $P$ with $1\le P\le m$. If $D\mid RP$, split $D=uv$ with $u\mid R$ and $v\mid P$. Then
+\begin{align}
+ 49u+v\le {}&49R+m\le4m\,,\\
+ 961u+v\le {}&961R+m\le16m\,.
+\end{align}
+The applicable inequality contradicts the corresponding case of \eqref{splits}. Thus $D\nmid RP$. Since $D$ is squarefree, some prime of $D$ divides neither $R$ nor $P$. First choose $P=1$, then take $P$ equal to the prime just found, which is at most $m$. This gives the two distinct primes.
+
+Take for $R$ the prime cover from \texttt{OddRadical.lean}, a positive integer at most $4^H$ divisible by every prime up to $H$. The result of \texttt{upstream/NormSupport.lean} is
+\begin{equation}\label{avoid}
+ m\ge65\cdot4^H\quad\Longrightarrow\quad\exists p\ne q\ \text{prime in }(H,m]\ \text{with both }v_p(W)\text{ and }v_q(W)\text{ odd}\,.
+\end{equation}
+Taking $R=3$ shows that every remaining two-factor candidate with $d=2$ and $m=a>256$ needs two distinct odd-order primes different from three.
+
+\textbf{Why the support bound matters.} For any odd $a$ and any modulus $M>0$, arbitrarily large odd $z\equiv a\pmod M$ have the property that \emph{every} Pell expansion at $z+1$ has index one. Choose $K>(2M+2)^2$ arbitrarily large and take a prime divisor $p$ of $2M(2K+1)!!+1=ph$. Then $p>K$. Let $r$ be the least nonnegative residue of $ha$ modulo $2M$ and put $z=pr$. We have $z\equiv a\pmod{2M}$, so $r>0$. Since $r<2M<p$, the prime $p$ occurs exactly once in $z(z+2)$, and
+\begin{equation}
+ z(z+2)\le p^2(2M+2)^2<p^3\,.
+\end{equation}
+The odd-order mass test with the single prime $p$ forces index one.
+
+In particular take any odd target $W>1$, $a=W$ and $M=W^2$. Then $z=W(1+Wj)$ for some $j\ge0$, whence $z(z+2)=Wk$ with $k=(1+Wj)(z+2)>1$ coprime to $W$. Thus all valuations at primes of $W$ agree exactly with the prescribed ones. The extra primes of $k$ prevent equality. For a target containing $m!!$, every prime of $k$ exceeds $m$. This construction is formalized in \texttt{OddFirstResidue.lean}.
+\end{document}

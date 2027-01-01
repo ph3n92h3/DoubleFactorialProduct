@@ -22,11 +22,11 @@ private theorem hasPrime (n : Nat) (h : 1<n) : ∃ q, 1<q ∧ PrimeDivisor q ∧
     exact ⟨q,l,p,Nat.dvd_trans d ⟨v,e⟩⟩
 
 /-- Compare prime powers using a prime of the reduced denominator. -/
-theorem dividesOfOrders {a b : Nat} (odd : a%2=1)
-    (h : ∀ q : Nat, 1<q → PrimeDivisor q → q%2=1 → ∃ t, Rank.Exact q t a ∧ q^t ∣ b) :
+theorem dividesOfAllOrders {a b : Nat} (pa : 0<a)
+    (h : ∀ q : Nat, 1<q → PrimeDivisor q → q ∣ a → ∃ t, Rank.Exact q t a ∧ q^t ∣ b) :
     a ∣ b := by
   let g := Nat.gcd a b
-  have hg : 0 < g := Nat.gcd_pos_of_pos_left _ (by omega : 0<a)
+  have hg : 0 < g := Nat.gcd_pos_of_pos_left _ pa
   have co : (a/g).Coprime (b/g) := Nat.coprime_div_gcd_div_gcd hg
   have ea : g*(a/g)=a := Nat.mul_div_cancel' (Nat.gcd_dvd_left _ _)
   have eb : g*(b/g)=b := Nat.mul_div_cancel' (Nat.gcd_dvd_right _ _)
@@ -38,15 +38,8 @@ theorem dividesOfOrders {a b : Nat} (odd : a%2=1)
     · rw [z,Nat.mul_zero] at ea; omega
     exact Nat.lt_of_le_of_ne (Nat.pos_of_ne_zero z) (Ne.symm e)
   obtain ⟨q,l,p,d⟩ := hasPrime _ ha
-  have oq : q%2=1 := by
-    have d' : q ∣ a := Nat.dvd_trans d ⟨g,by rw [Nat.mul_comm,ea]⟩
-    obtain ⟨t,et⟩ := d'
-    have op := odd
-    rw [et,Nat.mul_mod] at op
-    by_cases even : q%2=0
-    · simp [even] at op
-    omega
-  obtain ⟨t,⟨r,form,cr⟩,dvd⟩ := h q l p oq
+  have daq : q ∣ a := Nat.dvd_trans d ⟨g,by rw [Nat.mul_comm,ea]⟩
+  obtain ⟨t,⟨r,form,cr⟩,dvd⟩ := h q l p daq
   have da : a ∣ b*r := by
     rw [form]
     exact Nat.mul_dvd_mul dvd (Nat.dvd_refl _)
@@ -56,6 +49,18 @@ theorem dividesOfOrders {a b : Nat} (odd : a%2=1)
     exact da
   have ar := co.dvd_of_dvd_mul_left dab
   have := cr.eq_one_of_dvd (Nat.dvd_trans d ar)
+  omega
+
+theorem dividesOfOrders {a b : Nat} (odd : a%2=1)
+    (h : ∀ q : Nat, 1<q → PrimeDivisor q → q%2=1 → ∃ t, Rank.Exact q t a ∧ q^t ∣ b) :
+    a ∣ b := by
+  apply dividesOfAllOrders (by omega)
+  intro q l p dv
+  apply h q l p
+  obtain ⟨t,et⟩ := dv
+  rw [et,Nat.mul_mod] at odd
+  by_cases even : q%2=0
+  · simp [even] at odd
   omega
 
 private theorem oddPow {p : Nat} (odd : p%2=1) (k : Nat) : df p ^ k % 2 = 1 := by

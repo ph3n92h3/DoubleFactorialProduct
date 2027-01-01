@@ -27,3 +27,59 @@ for j in (1,2):
             require(loss<=allowed)
 print('Ju rows 199 and 200 (zero-based): both placements and all costs passed.')
 
+def lean_row(row):
+    """Retain the two placements, the column at 2 and both unit allowances."""
+    slope,price,small,fees,table=row
+    columns=['⟨'+str(t[1])+', '+str(t[2])+'⟩' for t in table[1:]]
+    require(all(len(t[j])==121 for t in table for j in (1,2)))
+    fields=[str(slope),str(price),str(fees[:3]),str(table[0][0][:3]),*columns,
+            '⟨'+str(table[1][0][0])+', '+str(table[2][0][0])+'⟩']
+    return '⟨'+',\n  '.join(fields)+'⟩'
+
+
+if '--lean' in sys.argv[2:] or '--specialize' in sys.argv[2:]:
+    # No numerical columns are vendored. Keep the transient input next to
+    # the local build and remove it when the checker exits.
+    from tempfile import TemporaryDirectory
+    import subprocess
+    root=Path(__file__).resolve().parents[1]
+    source="""import JuCheck
+namespace DoubleFactorial.Odd.Ju
+set_option maxRecDepth 8192
+set_option maxHeartbeats 0
+-- Values extracted from the user-supplied level.inc, rows 199 and 200.
+"""+'\n'.join(f'def row{n} : Row := {lean_row(row)}' for n,row in enumerate(rows,199))+"""
+theorem localColumns : valid row199 row200 = true := by decide +kernel
+#print axioms localColumns
+end DoubleFactorial.Odd.Ju
+"""
+    specialize = '--specialize' in sys.argv[2:]
+    if specialize:
+        linked = '--two-factor' in sys.argv[2:]
+        module = 'upstream.HickersonBridge' if linked else 'upstream.JuFinish'
+        source=source.replace('import JuCheck','import ' + module).replace(
+            'end DoubleFactorial.Odd.Ju',"""
+theorem publishedEstimate (rows : SpectralRows row199 row200) : AnalyticEstimate :=
+  analyticOfRows localColumns rows
+theorem publishedClassification (rows : SpectralRows row199 row200) : Classification :=
+  classifyOfRows localColumns rows
+#print axioms publishedEstimate
+#print axioms publishedClassification
+end DoubleFactorial.Odd.Ju""")
+        if linked:
+            source += """
+namespace DoubleFactorial
+theorem publishedTwo (rows : Odd.Ju.SpectralRows Odd.Ju.row199 Odd.Ju.row200)
+    {a b c : Nat} (ord : a ≤ b) : df c = df a * df b ↔ Families a b c :=
+  twoOfRows Odd.Ju.localColumns rows ord
+#check publishedTwo
+#print axioms publishedTwo
+end DoubleFactorial
+"""
+    else:
+        subprocess.run(['lake','build','JuCheck'],cwd=root,check=True)
+    with TemporaryDirectory(dir=root/'.lake') as tmp:
+        path=Path(tmp)/'JuColumns.lean'
+        path.write_text(source,'utf8')
+        cmd = ['lean','-j','1'] if specialize else ['lake','env','lean']
+        subprocess.run([*cmd,str(path)],cwd=root,check=True)

@@ -11,7 +11,7 @@ def Indexed (D x n : Nat) : Prop :=
 theorem selfClass {x w : Nat} (e : x*x=w+1) : FundamentalAt w x := by
   exact ⟨1,by decide,by simpa [UnitEq] using e,fun _ _ _ p => p⟩
 
-private theorem upper {D u v : Nat} (g : UnitEq D u v) (n : Nat) :
+theorem powerUpper {D u v : Nat} (g : UnitEq D u v) (n : Nat) :
     X D u v n≤(2*u)^n := by
   induction n with
   | zero => exact Nat.le_refl _
@@ -51,7 +51,7 @@ theorem jointHeight {D x n : Nat} (ev : 2 ∣ x) (h : Indexed D x n) :
     unfold UnitEq at g f
     omega
   rw [eq,← Nat.mul_assoc,Nat.pow_mul]
-  exact Nat.le_trans (upper g n) (Nat.pow_le_pow_left (by omega) n)
+  exact Nat.le_trans (powerUpper g n) (Nat.pow_le_pow_left (by omega) n)
 
 theorem jointAll {b d m D A i n : Nat} {xs : List Nat} (rep : Represents b d (m::xs))
     (lo : 1≤i) (hi : i<d) (h : Indexed D (b+2*i+1) n)

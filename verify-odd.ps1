@@ -14,7 +14,7 @@ try {
     & lake build
     if ($LASTEXITCODE -ne 0) { throw 'The Lean build failed.' }
     if ($Replay) {
-        & lake env leanchecker --fresh -v AllSolutions
+        & lake env leanchecker --fresh -v PricePlacement
         if ($LASTEXITCODE -ne 0) { throw 'Kernel replay failed.' }
     }
     & python multi/check.py
@@ -22,12 +22,12 @@ try {
     & python multi/audit_tables.py
     if ($LASTEXITCODE -ne 0) { throw 'The table coverage audit failed.' }
     if ($LevelTable) {
-        & python multi/audit_ju.py $LevelTable
+        & python multi/audit_ju.py $LevelTable --lean
         if ($LASTEXITCODE -ne 0) { throw 'The external coefficient audit failed.' }
     } else {
         Write-Output 'No level.inc supplied. External coefficient audit skipped.'
     }
-    Write-Output 'The unrestricted odd theorem still requires AnalyticEstimate and TableCoverage in Lean.'
+    Write-Output 'TableCoverage is proved. The unrestricted odd theorem still requires proof of the spectral inequalities or an independent argument.'
 } finally {
     Pop-Location
 }

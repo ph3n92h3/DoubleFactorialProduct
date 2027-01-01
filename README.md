@@ -1,6 +1,6 @@
 # Products of double factorials
 
-[Odd products (PDF)](paper/odd.pdf) · [LaTeX](paper/odd.tex) · [Lean equivalences](AllSolutions.lean) · [Remaining inputs](OddClassification.lean)
+[Odd products (PDF)](paper/odd.pdf) · [LaTeX](paper/odd.tex) · [Lean classification](CertifiedSolutions.lean) · [Pell and squarefree bounds](paper/lucas.pdf)
 
 ## Structural proof in Lean 4
 
@@ -41,11 +41,57 @@ Here $m=u_1$ is the greatest residual index. For a chosen $D$ with $w_i=Dy^2$, i
 
 The case of larger squarefree parts remains unresolved. These bounds do not exclude the entire $13!!\mid W$ branch.
 
-To check the structural arguments, including the uniform results, run the following commands from this directory.
+### Prime divisors of the index and a uniform squarefree bound
+
+[English note (PDF)](paper/lucas.pdf) · [LaTeX](paper/lucas.tex) · [Pell period](OddPeriod.lean) · [Main bounds](OddGrowth.lean)
+
+* [Lucas.blockTest](OddPrimitive.lean) proves a prime-index divisor theorem for every adjacent pair. Each prime $p$ dividing the index forces a new odd prime $q$ with $q\equiv\pm1\pmod p$, $2p\le q+1$ and positive even order in that pair. There is a witness at each endpoint if $p\ge5$. For $d=2$, $13!!\mid W$, [Lucas.pairBoth](OddBoth.lean) gives both witnesses even at $p=3$. The proofs of the [rank](OddLucas.lean) and [congruence](OddFrobenius.lean) are elementary.
+* At $d=2$, take $h\mid W$ containing only primes $q\ge5$ with $v_q(W)$ odd. The full powers of all such primes may be included. [Lucas.largeMassFirst](OddMassSplit.lean) proves that $h^3\ge W$ forces index one. [Lucas.blockMass](OddLocal.lean) applies the test to any adjacent pair when all primes of $h$ are at least $d$.
+* [Cycle.shortPeriod](OddPeriod.lean) counts solutions of a quadratic congruence by their differences. For $D\equiv3\bmod4$ and $4D\le L^8$, it gives a Pell unit of first coordinate at most $3^{4L^7}$. [Mass.savingList](OddSaving.lean) and [Uniform.shortBlock](OddShort.lean) give $2^{v_3(W)}W^2\le m^{4v_3(W)}$, $12d\le m$ and $d\le8(\lfloor\log_2 m\rfloor+1)$ for $m\ge65536$, independently of any analytic estimate.
+* [Uniform.growthWitness](OddGrowth.lean) proves that some adjacent pair satisfies $m^8<C_dD^7$ for **every** representation $w_i=Dy^2$, where $C_2=289^8\cdot1024^7$ and $C_d=578^8\cdot1024^7$ for $d\ge3$. All Pell indices are included. In particular, $D\le Am$ is impossible once $m\ge C_d A^7$. [Odd.twoLargeAll](OddLocal.lean) forces two distinct odd-order primes above $H$ in a common pair when $m\ge C_d(4^H)^7$.
+
+### Quadratic bounds for the moving square class
+
+Write $L(x)=\lfloor\log_2 x\rfloor+1$ and $N=2\lfloor\sqrt D\rfloor$. These results use no numerical table and no spectral input.
+
+* [OddRootCell](OddRootCell.lean) and [OddHyperbola](OddHyperbola.lean) encode each continued-fraction state by a positive triple $A,B,C$ with $ABC\le N$. For squarefree $D\equiv3\bmod4$ the period is at most $NL(N)^2$.
+* [OddCharge](OddCharge.lean) counts only the reciprocal steps with their logarithmic weights. [Cycle.weightedUnit](OddWeighted.lean) constructs a positive Pell solution of height at most $2^{4NL(N)}$.
+* At fundamental index one for squarefree $D$, [quadraticPair and quadraticWindow](OddQuadratic.lean) give $m^2<1296D$ for $d=2$ and $m^2<(18d+4)^2D$ for any adjacent centre in a longer block.
+* For $d=2$ or $m\ge65536$, [Uniform.nearQuadratic](OddNear.lean) chooses one pair for all representations $w_i=Dy^2$, with $m^2<(1200L(m))^2D$ at every index. The same module proves that for $d=2$ and $13!!\mid W$, a squarefree $D\le m^2/1296$ forces even orders at both endpoints and the simultaneous odd-order mass restriction.
+
+### Divisors of the index
+
+[Lucas.descend](OddRough.lean) transports all prime powers through any divisor $r>1$ of a Pell index if their primes cannot occur in the corresponding Lucas factors. In particular this holds for all odd primes up to $P$ when every prime divisor of $r$ exceeds $P$.
+
+* For odd $P\ge3$, [roughPair](OddRoughBlock.lean) gives $(P!!)^{2r}<m^{3P}$. For general $d$ there is a position, fixed once $P$ is given, at which $(P!!)^r<m^{3P}$ for all expansions and all such $r$. The [valuation comparison](OddPacking.lean) is uniform in the number of factors.
+* [primePowerBound](OddIndexSupport.lean) yields $((p-1)/2)^{p^k}<m^6$ for $p^k\mid n$, $p\ge5$ prime and $k\ge1$ at $d=2$. At any length, if $P!!\ge m^3$, one position has no prime factor above $P$ in any Pell index. The theorem `Lucas.jointPrime` ties the endpoint tests and the bound on the entire product outside the allowed residue classes to the same prime.
+
+### Full indices and square classes
+
+[Prime powers](OddPrimeLayer.lean) and [mixed indices](OddMixed.lean) give primitive divisors at the full index. For the following absolute bounds the core library takes a distance-two estimate as input. [PairBridge](upstream/PairBridge.lean) supplies its proof independently of the factorial classification and the endpoint tables.
+
+* Choose one adjacent product $w_i=(b+2i)(b+2i+2)$ containing $3^{\max(0,v_3(W)-\lfloor(d-1)/2\rfloor)}$. Every Pell expansion at its centre satisfies $n=3^a r$ with $r=1$ or $r$ prime in $[5,25)$. [OddThreePart](OddThreePart.lean) proves this by preserving the power of three through descent. [OddIndexCap](OddIndexCap.lean) lifts to the cubic predecessor and uses coprimality to charge one neighbour. Together they give **$n\le69$** at all lengths.
+* For $n>1$ the [full-index test](OddFullIndex.lean) gives a prime $q\equiv\pm1\bmod 2n$ at one endpoint, and at both if $n\ne3$ or $13!!\mid w_i$. Its local order $2e$ is positive and even, $(q!!)^{2e}\mid W$, and $v_q(W)=2e$ when $q\ge d$. For $d=2$ and $13!!\mid W$ the two primes are distinct.
+* The [indexed inequalities](OddIndexedClass.lean) use the least unit in the squarefree class. For **every** representation $w_i=Dy^2$, [OddClassCap](OddClassCap.lean) and the bridge prove $m^2<2484^2D$ for $d=2$ and $m^2<(1242d+4)^2D$ at the chosen position for any length. If $d=2$, $13!!\mid W$ and $(36B)^2D\le m^2$ with $B\ge1$, both endpoint tests apply at one index $B<n\le69$.
+* The [Jacobi tests](upstream/JacobiClass.lean) work also at index one. If $w_i=QE y^2$, $\gcd(Q,E)=1$ and $Q\equiv5\bmod8$, some prime of $E$ must be a quadratic nonresidue modulo a prime of $Q$. If $w_i=Dy^2$ and $Q\mid w_i$ is coprime to $D$ with $Q\equiv5,7\bmod8$, then either $(p/Q)=-1$ for some prime $p\mid D$ or $(-D/q)=-1$ for some prime $q\mid Q$. Here the parentheses denote Jacobi symbols. For example, `noThreeTimes` excludes $D=3P$ for every prime $P\equiv13\bmod24$. These tests use Mathlib's quadratic reciprocity and no spectral input.
+* [NormEscape](upstream/NormEscape.lean) excludes an entire family of moving square classes. For $w_i=Dy^2$, suppose $X^2+D S^2=QT^2$ with $Q\equiv5\bmod8$ and $\gcd(D,QT)=\gcd(S,Q)=1$. Some prime of **odd order** in $Q$ must be absent from $w_i$. At $d=2$ this prime exceeds $m$. At every length each prime $q\le m$ with $q\equiv5\bmod8$ selects one position where this norm equation with $Q=q$ is impossible for every $D$.
+* [OddNorm](OddNorm.lean) constructs an odd $r<64$ and $T\in\{2,4\}$ by lifting modulo powers of two. For **every** $j\ge0$, the integer $Q_j=(1+D(r+64j)^2)/T^2$ satisfies the norm test. In particular, $d=2$ is impossible if any one of these integers has only primes at most $m$ in its squarefree part. No upper bound on $D$, $j$ or the exponents is used.
+
+### Norm tests with common prime divisors
+
+The [shared-prime argument](upstream/SharedNorm.lean) drops the coprimality of the modulus and the squarefree coefficient in $x^2+D=Qt^2$, $Q\equiv5\bmod8$. Some prime $p$ dividing $Q$ is absent from $w_i=z(z+2)=Dy^2$ and both $-2z$ and $2(z+2)$ are quadratic nonresidues at $p$. This gives the following results with no search, spectral estimate or restriction on the Pell index.
+
+* At $d=2$, **every** decomposition $W=uvy^2$ satisfies $4m<49u+v$ if $uv\equiv3\bmod8$, and $16m<961u+v$ if $uv\equiv7\bmod8$. Neither $u$ nor $v$ needs to be squarefree. In particular $D>m$ for every $W=Dy^2$ with $m\ge65$, so no single prime can be the squarefree part.
+* [NormSupport](upstream/NormSupport.lean) shows that for any $R>0$ with $65R\le m$, at least two distinct primes outside the support of $R$ occur to odd order in $W$. In particular $m\ge65\cdot4^H$ forces two such primes above $H$. Taking $R=3$ applies to every remaining two-factor counterexample at length two.
+* At arbitrary length, if either inequality fails for a split of $w_i$ in the corresponding residue class, some prime $p\le m$ divides a term at $j$ outside the pair. Both $j-i$ and $1-(j-i)$ are quadratic nonresidues modulo the same $p$. In a triple this forces $p\equiv3\bmod8$ in the remaining term.
+
+[OddFirstResidue](OddFirstResidue.lean) proves a limitation of a purely local approach. Every odd residue class, for every fixed modulus, contains arbitrarily large $z$ such that every Pell expansion at $z+1$ has index one. For any odd $W>1$, taking $z\equiv W\bmod W^2$ gives $z(z+2)=Wk$ with $k>1$ coprime to $W$. The exact orders at **all** primes of $W$ are preserved. For a target containing $m!!$ the extra primes exceed $m$, so these examples do not satisfy the requisite bound on the prime divisors.
+
+Index one and large square classes remain possible under the known restrictions. The [English proof](paper/lucas.tex) gives the arguments in Sections 9–15. The argument has no general upper bound for the prime factors of an auxiliary norm when every split satisfies the size inequalities. To verify the core modules, run
 
 ```sh
-lake build OddRadical
-lake env leanchecker --fresh -v OddRadical
+lake build OddClassCap OddIndexSupport OddNorm OddFirstResidue
+lake env leanchecker --fresh -v OddClassCap
 ```
 
 ## Odd products with repetitions
@@ -67,14 +113,15 @@ The [English manuscript](paper/odd.pdf) gives a computer-assisted deduction for 
 | [`Odd.coveredImpossible`](OddClassification.lean) | Any large representation meeting a listed row leads to a contradiction. The kernel checks all 3,079 gap rows and 1,735 direct CRT rows. |
 | [`twoSmall`](AllSolutions.lean) | Both directions for $0\le a\le b$ with $a\le256$, including the two unit indices and both parities. |
 
-The unrestricted theorem [`Odd.allConditional`](AllSolutions.lean) takes two arguments which are still unproved in Lean.
+**Finite coverage is proved.** [CoverSound.lean](CoverSound.lean) gives the semantics of the subdivision, the valuation inequalities and the row lookup. [FullCoverage.lean](FullCoverage.lean) joins 1,412 intervals from [71 generated files](CoverRows/) to prove `Odd.tableCoverage : TableCoverage` with no hypotheses. The kernel checks the numerical inequalities. The generator uses the existing gap and direct ledgers. It does not search for new moduli or extend the numerical cutoffs.
 
-1. [`AnalyticEstimate`](OddClassification.lean) supplies the bounds on $m,d,\lfloor\log_2 c\rfloor$ and the [height-dependent lower bounds](OddFloors.lean) on $m$ for $c\ge65536$, $m\ge7$.
-2. [`TableCoverage`](OddClassification.lean) puts every residual product meeting the numerical bounds into a checked row. This is a finite implication about sizes and prime powers. It does not assume equality with a consecutive block.
+[HeightLength.lean](HeightLength.lean) proves $d\le64$ from $c\ge65536$ and $m<100000$ using integer estimates. [CertifiedSolutions.lean](CertifiedSolutions.lean) uses both proofs. `Odd.noCoveredHeight` excludes every large represented block with $7\le m<100000$ and the stated endpoint bounds. `Odd.remainingGrowth` gives an exact reduction of the unsolved branch, incorporating the structural bounds.
 
-The corresponding [`twoConditional`](AllSolutions.lean) also takes the ordinary factorial theorem `HickersonBound`. None of these arguments is declared as an axiom. An axiom report for a theorem with arguments does not certify the arguments.
+**The two evaluated spectral inequalities remain open.** [Ju.analyticOfRows](upstream/JuFinish.lean) now proves every component of [AnalyticEstimate](OddClassification.lean) from [SpectralRows](upstream/JuDistance.lean) and the checked columns. [HickersonBridge](upstream/HickersonBridge.lean) supplies the ordinary factorial bound. Its theorem `twoOfRows` requires only the checked column comparison and the two spectral inequalities.
 
-The optional `lake build CoverCheck` target develops arithmetic and checks for the table approach. [`multi/logs.py`](multi/logs.py) generates its logarithm data. These modules do not prove `TableCoverage` and are independent of the structural proof.
+[HeightCap](HeightCap.lean) derives $m<100000$ from the distance-two and distance-four bound $C^{100}\le2^{6400}R^{229}$, with $R$ covering all prime divisors of $BC$. It uses the elementary [factorial quotient](PrimeQuotient.lean), its [growth estimate](PrimeRatio.lean), the [prime product bound](PrimeSharp.lean) and the unconditional [length bound](HeightTwice.lean) $d\le2L(m)$ for $m\ge65536$. For the sharper endpoint bounds, [JuPrice](upstream/JuPrice.lean) sums the local costs using [PriceCore](PriceCore.lean). [PriceBands](PriceBands.lean) proves the comparisons with all the [floors](OddFloors.lean) on 200 pair intervals and 174 triple intervals. [PricePlacement](PricePlacement.lean) handles the last pair or triple of a block of any length.
+
+[JuCheck.lean](JuCheck.lean) proves the column comparison for arbitrary orders, including the terminal rule at 120. The optional numerical audit extracts the two rows from the published file with its prescribed SHA-256 digest and verifies them in the kernel. The [author's v1 verification suite](https://github.com/fbhou/abc-five-halves/tree/v1) also passes `verify.py --tables`. [Ju.heightOfRows](upstream/JuHeight.lean) formally derives the real height inequality from the two evaluated row inequalities, including the fees and absent primes. Ju's spectral and local arguments leading to equation (7.1) still require proof for these two v1 rows. In the [v2 Lean interface](https://github.com/fbhou/abc-five-halves/blob/main/lean/SPECTRAL.md) the degree-30 spectral comparison is itself a theorem parameter. The v2 bound for the radical alone does not recover these two weighted inequalities.
 
 ### Reproduction
 
@@ -82,28 +129,28 @@ Run from this directory. The first Python check replays the manuscript computati
 
 ```sh
 lake build
-lake env leanchecker -v AllSolutions OddClassification
+lake env leanchecker --fresh -v PricePlacement
 python multi/check.py
 python multi/audit_tables.py
-python multi/audit_ju.py path/to/level.inc
+python multi/audit_ju.py path/to/level.inc --lean
 ```
 
 The last command needs the external table linked above. The first four work offline. The expected Python output includes 647 file intervals, 3,079 gap certificates, 1,387 direct searches and 940,087 endpoint tests with repetitions. The sole output tuple is `(27, (23, 5, 5, 3))`.
 
-PowerShell users can run `./verify-odd.ps1` for the build and both integer audits. Add `-Replay` to replay all declarations imported by `AllSolutions` in a fresh environment. Add `-LevelTable path/to/level.inc` to include the external coefficient check.
+PowerShell users can run `./verify-odd.ps1` for the build and both integer audits. Add `-Replay` to replay all declarations imported by `PricePlacement` in a fresh environment. Add `-LevelTable path/to/level.inc` to include the external coefficient check.
 
-The Lean inputs are already included. To regenerate them use `python multi/small.py`, `python multi/emit.py`, `python multi/direct.py` and `python multi/floors.py`, then rebuild and repeat the audits. The optional search programs [find.py](multi/find.py), [boxes.py](multi/boxes.py) and [make.py](multi/make.py) use python-flint and gmpy2. Neither package is needed for verification. Compile the second manuscript with `tectonic paper/odd.tex`.
+The Lean inputs are already included. To regenerate them use `python multi/small.py`, `python multi/emit.py`, `python multi/direct.py`, `python multi/floors.py`, `python multi/logs.py`, `python multi/price.py` and `python multi/coverage.py`, then rebuild and repeat the audits. The optional search programs [find.py](multi/find.py), [boxes.py](multi/boxes.py) and [make.py](multi/make.py) use python-flint and gmpy2. Neither package is needed for verification. Compile the second manuscript with `tectonic paper/odd.tex`.
 
 ## Two factors
 
 [English manuscript (PDF)](paper/product.pdf) · [LaTeX](paper/product.tex) · [Lean statements](Solution.lean)
 
-For positive integers with $a\le b$, the complete list of solutions to $c!!=a!!b!!$ is
+For positive integers with $a\le b$, the proposed complete list of solutions to $c!!=a!!b!!$ is
 
 - $(1,n,n)$ for $n\ge1$,
 - $(r,r!!-2,r!!)$ for $r\ge4$.
 
-Swap the first two entries to recover all ordered triples. If zero is allowed, $0!!=1!!=1$ permits replacing any entry 1 by 0 independently. No further solutions arise.
+Swap the first two entries to recover all ordered triples. If zero is allowed, $0!!=1!!=1$ permits replacing any entry 1 by 0 independently. Excluding all further solutions in Lean is still open.
 
 ### Computer-assisted proof
 
@@ -143,11 +190,31 @@ lake env leanchecker -v Solution
 | [Reduction.lean](Reduction.lean) | Mixed parity is impossible. Full classification is equivalent to excluding even and odd blocks of length at least two. |
 | [Certificate.lean](Certificate.lean) | A list of strict integer inequalities excludes all starting points and lengths for one smaller index. |
 | [Bounded.lean](Bounded.lean) | **Unconditional** classification for $2\le a\le256$, $a\le b$, without any upper bound on $b,c$. |
+| [HickersonBridge.lean](upstream/HickersonBridge.lean) | `twoEven` proves the classification without size restrictions whenever any of $a,b,c$ is even. This uses the separate upstream build. |
 | [Even.lean](Even.lean) | $d<\lfloor a/2\rfloor$ for all nonunit ordered solutions. The even case reduces to the ordinary factorial bound. |
 | [Solution.lean](Solution.lean) | Modular reduction and the precise implications needed for the full result. |
 
 For each smaller index the witnesses bracket $a!!$ strictly between consecutive values of the increasing block product in $b$. The last inequality at $b=a$ excludes all longer blocks. The optional command `python generate.py` regenerates the witnesses. Lean checks them with `decide +kernel`, independently of Python.
 
-**Formalization status.** The unrestricted Lean theorem `conditionalClassification` takes three explicit inputs. Its axiom report does not discharge those inputs. The ordinary factorial result is [Hickerson.Final.maximal_solution](../hickerson-lean/proof/formal/upstream/Hickerson/Final.lean). The [optional adapter](upstream/HickersonBridge.lean) requires a [separate upstream build](../hickerson-lean/proof/README.md) and has not been compiled here. The odd height and length estimates (`OddCutoff`) and the full modular exclusion (`ModularExclusion`) remain outside Lean. The C# output is not imported as a Lean axiom.
+### Upstream verification
 
-Compile the manuscript with `tectonic paper/product.tex`.
+The main build uses Lean 4.34.1 and its core library. The separate [factorial adapter](upstream/HickersonAdapter.lean) type-checks against the original definition of Hickerson's set of solutions. The [distance-two adapter](upstream/GainAdapter.lean) deduces the integer inequality $a(a+2)\le2^{128}R^{11}$ from `Hickerson.PairEstimate` for odd $a$ and a common multiple $R$ of the prime divisors. Both adapters have been checked against the pinned Mathlib and the upstream definitions.
+
+[PairBridge](upstream/PairBridge.lean) derives the weighted distance-two estimate from the upstream spectral and local proofs. The [coarse bounds](OddCoarse.lean) are $m<16\cdot3^{32}$ for pairs and $m<16\cdot3^{64}$ at all lengths. These do not supply the sharper height estimate.
+
+**At every length $d\ge2$, some prime divisor of $W$ has order at most four.** Moreover, $p^5\mid W$ for a prime $p$ forces a larger prime $q$ with $1\le v_q(W)\le4$. In particular $(m!!)^5\nmid W$. [DeepAdapter](upstream/DeepAdapter.lean), [OddDeep](OddDeep.lean) and [OddFiveAll](OddFiveAll.lean) prove this with the full weights. The proof checks [six](OddFiveGap.lean) and [nine](OddFiveRelations.lean) congruence identities and finitely many single-factor inequalities. It uses no search over endpoints or factor lists, no classification ledger and no rows from Ju.
+
+[HickersonBridge](upstream/HickersonBridge.lean) applies the ordinary factorial theorem in [Hickerson.Final](../hickerson-lean/proof/formal/upstream/Hickerson/Final.lean). The separate OAI and Hickerson builds are outside the default Lake project. For $a\le b$, `twoResidual` shows that any counterexample has odd indices, $256<a<16\cdot3^{64}$, $c\ge65536$, $13!!\mid a!!$, and $c=b+2d$ with $d\ge2$. At $d=2$ it gives $a<16\cdot3^{32}$. Such a counterexample would violate `Odd.HeightBounds`. This reduction uses the existing small-case proofs and coverage tables.
+
+After [upstream bootstrap](../hickerson-lean/proof/README.md), use the same `HICKERSON_VENDOR` setting for the following commands. The first checks the adapters and specializes the conditional classification to rows 199 and 200. Omit `--level-table` to check the generic proof without supplying the published data. The second links the analytic pair proof independently. The third checks the Jacobi and norm arguments against the pinned Mathlib, building its Jacobi symbol module if missing. The last runs the full upstream verifier, checks the audits and compiles the factorial link. With the level table it also type-checks `publishedTwo`, the two-factor equivalence with the sole mathematical assumption `SpectralRows row199 row200`.
+
+```sh
+python -B upstream/verify_bridge.py --adapters-only --level-table path/to/level.inc
+python -B upstream/verify_bridge.py --pair-only
+python -B upstream/verify_bridge.py --jacobi-only
+python -B upstream/verify_bridge.py --level-table path/to/level.inc
+```
+
+The older two-factor route via [Solution.lean](Solution.lean) still takes `OddCutoff` and `ModularExclusion`. The C# search is independent of the Lean proofs.
+
+Compile the manuscripts with `tectonic paper/product.tex`, `tectonic paper/odd.tex` and `tectonic paper/lucas.tex`.
